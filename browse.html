@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Professionals - Career Pathfinder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3ab0d6;
+            transform: translateY(-2px);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 1.5rem 0;
+            background: white;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .breadcrumb-links {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .breadcrumb-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb-links a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb-links .separator {
+            color: var(--gray);
+        }
+
+        .breadcrumb-links .current {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Results Info */
+        .results-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 2rem;
+        }
+
+        .results-count {
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .results-count strong {
+            color: var(--secondary);
+        }
+
+        .sort-options {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .sort-options select {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+        }
+
+        /* Professionals Grid */
+        .professionals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 3rem;
+        }
+
+        .professional-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .professional-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .professional-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .professional-title {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .professional-details {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            width: 120px;
+            color: var(--gray);
+        }
+
+        .detail-value {
+            flex-grow: 1;
+        }
+
+        .story-excerpt {
+            margin-bottom: 1.5rem;
+            color: #555;
+            flex-grow: 1;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .card-btn {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .card-btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .card-btn-primary:hover {
+            background: var(--secondary);
+        }
+
+        .card-btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .card-btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Sidebar Filters */
+        .browse-content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            margin-bottom: 3rem;
+        }
+
+        .filters-sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .filters-title {
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+
+        .reset-filters {
+            color: var(--primary);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: underline;
+        }
+
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-option input {
+            margin: 0;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+        }
+
+        .region-levels {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .region-select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        .apply-filters {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .apply-filters:hover {
+            background: var(--secondary);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 3rem;
+        }
+
+        .pagination-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: white;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .pagination-btn:hover {
+            background: var(--light-gray);
+        }
+
+        .pagination-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .browse-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-sidebar {
+                position: static;
+            }
+            
+            .professionals-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .results-info {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .professional-card {
+                flex-direction: column;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-compass"></i>
+                    <span>CareerPathfinder</span>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="#" class="active">Browse</a>
+                    <a href="#">Success Stories</a>
+                    <a href="#">Resources</a>
+                    <a href="#">About</a>
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Login</button>
+                    <button class="btn btn-primary">Sign Up</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-links">
+                <a href="index.html">Home</a>
+                <span class="separator">/</span>
+                <span class="current">Browse Professionals</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Browse Professionals</h1>
+            <p class="page-subtitle">Discover inspiring professionals from various fields and regions. Learn from their journeys and find your career path.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Results Info -->
+        <div class="results-info">
+            <div class="results-count">Showing <strong>8</strong> professionals for <strong>Scientists</strong> in <strong>Bangalore, Karnataka</strong></div>
+            <div class="sort-options">
+                <span>Sort by:</span>
+                <select>
+                    <option>Most Relevant</option>
+                    <option>Most Recent</option>
+                    <option>Experience Level</option>
+                    <option>Alphabetical</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="browse-content">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar">
+                <div class="filters-header">
+                    <h2 class="filters-title">Filters</h2>
+                    <button class="reset-filters">Reset All</button>
+                </div>
+
+                <!-- Profession Filter -->
+                <div class="filter-group">
+                    <h3 class="filter-title">Profession</h3>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="radio" id="prof-all" name="profession" checked>
+                            <label for="prof-all">All Professions</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" id="prof-scientist" name="profession">
+                            <label for="prof-scientist">Scientists</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" id="prof-doctor" name="profession">
+                            <label for="prof-doctor">Doctors</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" id="prof-engineer" name="profession">
+                            <label for="prof-engineer">Engineers</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" id="prof-teacher" name="profession">
+                            <label for="prof-teacher">Teachers</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialization Filter -->
+                <div class="filter-group">
+                    <h3 class="filter-title">Specialization</h3>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="spec-datascience">
+                            <label for="spec-datascience">Data Science</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="spec-biotech">
+                            <label for="spec-biotech">Biotechnology</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="spec-physics">
+                            <label for="spec-physics">Physics</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="spec-chemistry">
+                            <label for="spec-chemistry">Chemistry</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Region Filter -->
+                <div class="filter-group">
+                    <h3 class="filter-title">Region</h3>
+                    <div class="region-levels">
+                        <select class="region-select">
+                            <option>Select Country</option>
+                            <option selected>India</option>
+                            <option>United States</option>
+                            <option>United Kingdom</option>
+                        </select>
+                        <select class="region-select">
+                            <option>Select State</option>
+                            <option selected>Karnataka</option>
+                            <option>Maharashtra</option>
+                            <option>Tamil Nadu</option>
+                        </select>
+                        <select class="region-select">
+                            <option>Select City</option>
+                            <option selected>Bangalore</option>
+                            <option>Mumbai</option>
+                            <option>Chennai</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Experience Filter -->
+                <div class="filter-group">
+                    <h3 class="filter-title">Experience Level</h3>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="exp-entry" checked>
+                            <label for="exp-entry">Entry Level (0-2 years)</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="exp-mid" checked>
+                            <label for="exp-mid">Mid Level (3-7 years)</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="exp-senior" checked>
+                            <label for="exp-senior">Senior Level (8+ years)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="apply-filters">Apply Filters</button>
+            </aside>
+
+            <!-- Professionals Grid -->
+            <main class="professionals-grid">
+                <!-- Professional 1 -->
+                <div class="professional-card">
+                    <div class="card-header">
+                        <div class="avatar">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <div class="professional-info">
+                            <h3>Dr. Anita Sharma</h3>
+                            <div class="professional-title">Data Scientist</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="professional-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span class="detail-value">Bangalore, Karnataka</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Experience:</span>
+                                <span class="detail-value">8 years</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Education:</span>
+                                <span class="detail-value">PhD in Computer Science</span>
+                            </div>
+                        </div>
+                        <p class="story-excerpt">From a small town in Karnataka to leading AI research at a global tech company. Specializes in machine learning applications for healthcare.</p>
+                        <div class="card-actions">
+                            <a href="#" class="card-btn card-btn-primary">View Full Profile</a>
+                            <a href="#" class="card-btn card-btn-outline">Save</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional 2 -->
+                <div class="professional-card">
+                    <div class="card-header">
+                        <div class="avatar">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <div class="professional-info">
+                            <h3>Dr. Rajiv Kumar</h3>
+                            <div class="professional-title">Biotechnologist</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="professional-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span class="detail-value">Bangalore, Karnataka</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Experience:</span>
+                                <span class="detail-value">12 years</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Education:</span>
+                                <span class="detail-value">PhD in Biotechnology</span>
+                            </div>
+                        </div>
+                        <p class="story-excerpt">Pioneered innovative drug delivery systems. Founded a biotech startup that was acquired by a major pharmaceutical company.</p>
+                        <div class="card-actions">
+                            <a href="#" class="card-btn card-btn-primary">View Full Profile</a>
+                            <a href="#" class="card-btn card-btn-outline">Save</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional 3 -->
+                <div class="professional-card">
+                    <div class="card-header">
+                        <div class="avatar">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <div class="professional-info">
+                            <h3>Dr. Priya Nair</h3>
+                            <div class="professional-title">Research Scientist</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="professional-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span class="detail-value">Bangalore, Karnataka</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Experience:</span>
+                                <span class="detail-value">6 years</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Education:</span>
+                                <span class="detail-value">MSc in Physics</span>
+                            </div>
+                        </div>
+                        <p class="story-excerpt">Works at a premier research institute focusing on renewable energy technologies. Published over 20 research papers in international journals.</p>
+                        <div class="card-actions">
+                            <a href="#" class="card-btn card-btn-primary">View Full Profile</a>
+                            <a href="#" class="card-btn card-btn-outline">Save</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional 4 -->
+                <div class="professional-card">
+                    <div class="card-header">
+                        <div class="avatar">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <div class="professional-info">
+                            <h3>Dr. Arjun Patel</h3>
+                            <div class="professional-title">Chemist</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="professional-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span class="detail-value">Bangalore, Karnataka</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Experience:</span>
+                                <span class="detail-value">10 years</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Education:</span>
+                                <span class="detail-value">PhD in Chemistry</span>
+                            </div>
+                        </div>
+                        <p class="story-excerpt">Developed eco-friendly industrial processes that reduced chemical waste by 40%. Received national award for sustainable innovation.</p>
+                        <div class="card-actions">
+                            <a href="#" class="card-btn card-btn-primary">View Full Profile</a>
+                            <a href="#" class="card-btn card-btn-outline">Save</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional 5 -->
+                <div class="professional-card">
+                    <div class="card-header">
+                        <div class="avatar">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="professional-info">
+                            <h3>Sanjay Mehta</h3>
+                            <div class="professional-title">AI Researcher</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="professional-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span class="detail-value">Bangalore, Karnataka</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Experience:</span>
+                                <span class="detail-value">4 years</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Education:</span>
+                                <span class="detail-value">MTech in Artificial Intelligence</span>
+                            </div>
+                        </div>
+                        <p class="story-excerpt">Works on cutting-edge natural language processing models. Started as a self-taught programmer from a small village.</p>
+                        <div class="card-actions">
+                            <a href="#" class="card-btn card-btn-primary">View Full Profile</a>
+                            <a href="#" class="card-btn card-btn-outline">Save</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional 6 -->
+                <div class="professional-card">
+                    <div class="card-header">
+                        <div class="avatar">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div class="professional-info">
+                            <h3>Dr. Neha Gupta</h3>
+                            <div class="professional-title">Environmental Scientist</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="professional-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span class="detail-value">Bangalore, Karnataka</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Experience:</span>
+                                <span class="detail-value">7 years</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Education:</span>
+                                <span class="detail-value">PhD in Environmental Science</span>
+                            </div>
+                        </div>
+                        <p class="story-excerpt">Leads conservation projects that have helped restore urban biodiversity. Her research on sustainable urban planning has influenced policy changes.</p>
+                        <div class="card-actions">
+                            <a href="#" class="card-btn card-btn-primary">View Full Profile</a>
+                            <a href="#" class="card-btn card-btn-outline">Save</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional 7 -->
+                <div class="professional-card">
+                    <div class="card-header">
+                        <div class="avatar">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="professional-info">
+                            <h3>Dr. Vikram Joshi</h3>
+                            <div class="professional-title">Neuroscientist</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="professional-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span class="detail-value">Bangalore, Karnataka</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Experience:</span>
+                                <span class="detail-value">15 years</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Education:</span>
+                                <span class="detail-value">MD, PhD in Neuroscience</span>
+                            </div>
+                        </div>
+                        <p class="story-excerpt">His research on neurodegenerative diseases has led to new diagnostic methods. Mentors young scientists from rural backgrounds.</p>
+                        <div class="card-actions">
+                            <a href="#" class="card-btn card-btn-primary">View Full Profile</a>
+                            <a href="#" class="card-btn card-btn-outline">Save</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional 8 -->
+                <div class="professional-card">
+                    <div class="card-header">
+                        <div class="avatar">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="professional-info">
+                            <h3>Anjali Reddy</h3>
+                            <div class="professional-title">Aerospace Engineer</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="professional-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span class="detail-value">Bangalore, Karnataka</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Experience:</span>
+                                <span class="detail-value">5 years</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Education:</span>
+                                <span class="detail-value">BE in Aerospace Engineering</span>
+                            </div>
+                        </div>
+                        <p class="story-excerpt">Works on satellite technology at ISRO. Overcame gender barriers to pursue her passion for space science.</p>
+                        <div class="card-actions">
+                            <a href="#" class="card-btn card-btn-primary">View Full Profile</a>
+                            <a href="#" class="card-btn card-btn-outline">Save</a>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <a href="#" class="pagination-btn"><i class="fas fa-chevron-left"></i></a>
+            <a href="#" class="pagination-btn active">1</a>
+            <a href="#" class="pagination-btn">2</a>
+            <a href="#" class="pagination-btn">3</a>
+            <a href="#" class="pagination-btn">4</a>
+            <a href="#" class="pagination-btn"><i class="fas fa-chevron-right"></i></a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CareerPathfinder</h3>
+                    <p>Helping students discover their career paths through real success stories from professionals in their regions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Browse Professionals</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Career Resources</a></li>
+                        <li><a href="#">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Professions</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Doctors</a></li>
+                        <li><a href="#">Scientists</a></li>
+                        <li><a href="#">Engineers</a></li>
+                        <li><a href="#">Teachers</a></li>
+                        <li><a href="#">Business Professionals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@careerpathfinder.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Education Street, Learning City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 CareerPathfinder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Reset filters button
+            const resetButton = document.querySelector('.reset-filters');
+            resetButton.addEventListener('click', function() {
+                const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+                const allRadios = document.querySelectorAll('input[type="radio"]');
+                const allSelects = document.querySelectorAll('select');
+                
+                allCheckboxes.forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                
+                allRadios.forEach(radio => {
+                    if (radio.id === 'prof-all') {
+                        radio.checked = true;
+                    } else {
+                        radio.checked = false;
+                    }
+                });
+                
+                allSelects.forEach(select => {
+                    select.selectedIndex = 0;
+                });
+            });
+            
+            // Apply filters button
+            const applyButton = document.querySelector('.apply-filters');
+            applyButton.addEventListener('click', function() {
+                // In a real application, this would submit the filter form
+                // and refresh the results
+                alert('Filters applied! Results would update in a real application.');
+            });
+            
+            // Professional card save buttons
+            const saveButtons = document.querySelectorAll('.card-btn-outline');
+            saveButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const card = this.closest('.professional-card');
+                    const name = card.querySelector('h3').textContent;
+                    
+                    if (this.textContent.includes('Save')) {
+                        this.textContent = 'Saved';
+                        this.style.background = 'var(--success)';
+                        this.style.color = 'white';
+                        this.style.borderColor = 'var(--success)';
+                        alert(`Added ${name} to your saved professionals!`);
+                    } else {
+                        this.textContent = 'Save';
+                        this.style.background = 'transparent';
+                        this.style.color = 'var(--primary)';
+                        this.style.borderColor = 'var(--primary)';
+                        alert(`Removed ${name} from your saved professionals!`);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
