@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GENIE Mama - Student Form</title>
+    
+    <!-- Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    
+    <!-- Firebase JavaScript SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-database.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f1b3a, #2c1b4d, #4a235a);
+            color: #fff;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,215,0,0.7) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(15, 27, 58, 0.95);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .spinner {
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-top: 5px solid #FFD700;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        #preloader p {
+            color: #FFD700;
+            font-size: 1.2rem;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 15px 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #FFD700;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: #FFD700;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        nav a:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: #FFD700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Form Container */
+        .form-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,215,0,0.05) 50%, transparent 70%);
+            z-index: -1;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Header */
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .form-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .form-header p {
+            color: #e0e0ff;
+            font-size: 1.1rem;
+        }
+
+        /* Form Fields */
+        .field {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 12px;
+            color: #FFD700;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+        }
+
+        .field input[type="text"],
+        .field input[type="date"],
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        /* FIXED: Dropdown text color to black for visibility */
+        .field select option {
+            background: #fff;
+            color: #000;
+            padding: 10px;
+        }
+
+        /* Style for the select itself */
+        .field select {
+            color: #fff;
+        }
+
+        /* Style for dropdown when opened */
+        .field select:focus option {
+            background: #fff;
+            color: #000;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Competition Exams Section */
+        .competition-exams-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 10px;
+        }
+
+        .exam-entry {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .exam-entry:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .exam-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .exam-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .add-exam-btn {
+            background: rgba(255, 215, 0, 0.1);
+            color: #FFD700;
+            border: 2px dashed rgba(255, 215, 0, 0.3);
+            padding: 12px;
+            border-radius: 10px;
+            width: 100%;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .add-exam-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: #FFD700;
+        }
+
+        .remove-exam-btn {
+            background: rgba(255, 0, 0, 0.1);
+            color: #ff4444;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .remove-exam-btn:hover {
+            background: rgba(255, 0, 0, 0.2);
+        }
+
+        /* SIMPLIFIED: Interest Multi-select Section */
+        .interest-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 10px;
+        }
+
+        .interest-search {
+            margin-bottom: 20px;
+        }
+
+        .interest-search input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .interest-search input:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .interest-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .interest-option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interest-option:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: rgba(255, 215, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .interest-option.selected {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: #FFD700;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .interest-option i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+            color: #FFD700;
+            width: 24px;
+            text-align: center;
+        }
+
+        .interest-option input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            accent-color: #FFD700;
+            cursor: pointer;
+        }
+
+        .selected-interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .selected-interest {
+            background: rgba(255, 215, 0, 0.2);
+            color: #FFD700;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .selected-interest i {
+            font-size: 0.9rem;
+        }
+
+        .selected-interest .remove-btn {
+            cursor: pointer;
+            margin-left: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .selected-interest .remove-btn:hover {
+            color: #ff4444;
+            transform: scale(1.2);
+        }
+
+        /* Checkbox and Radio Groups */
+        .checkbox-group,
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-label,
+        .radio-label {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .checkbox-label:hover,
+        .radio-label:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: rgba(255, 215, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .checkbox-label input,
+        .radio-label input {
+            margin-right: 10px;
+            accent-color: #FFD700;
+            transform: scale(1.2);
+        }
+
+        /* Dynamic Sections */
+        .dynamic-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 10px;
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            color: #2c1b4d;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+            background: linear-gradient(to right, #FFA500, #FFD700);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Recommendations Container */
+        .recommendations-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        /* Score Input */
+        .score-input {
+            margin-top: 10px;
+            background: rgba(255, 215, 0, 0.1) !important;
+        }
+
+        /* Form Row */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .form-container {
+                margin: 20px;
+                padding: 20px;
+            }
+            
+            .form-header h1 {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .interest-options {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .checkbox-group {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-container {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .interest-options,
+            .checkbox-group,
+            .recommendations-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Form Section Animation */
+        .form-section {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Genie Icon */
+        .genie-icon {
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            font-size: 4rem;
+            color: #FFD700;
+            opacity: 0.3;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Input with Icon */
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #FFD700;
+            font-size: 1.2rem;
+        }
+
+        /* Info Text */
+        .info-text {
+            color: #a0a0c0;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: rgba(76, 175, 80, 0.1);
+            border: 2px solid rgba(76, 175, 80, 0.3);
+            color: #4CAF50;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Preloader -->
+    <div id="preloader" style="display: none;">
+        <div class="spinner"></div>
+        <p>GENIE Mama is analyzing your dreams...</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="#"><i class="fas fa-chart-line"></i> Report</a>
+        <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+    </nav>
+
+    <!-- Main Form Container -->
+    <div class="form-container">
+        <i class="fas fa-hat-wizard genie-icon"></i>
+        
+        <div class="form-header">
+            <h1><i class="fas fa-magic"></i> Your Career Wish Form</h1>
+            <p>Tell GENIE Mama about your dreams, skills, and aspirations. Your wish is our command!</p>
+        </div>
+
+        <form id="studentForm" method="post">
+            <!-- Interest Section - SIMPLIFIED VERSION -->
+            <div class="field form-section" style="animation-delay: 0.1s">
+                <label for="interest"><i class="fas fa-star"></i> Your Interests</label>
+                <input type="text" id="interest" name="interest" readonly placeholder="Your selected interests will appear here">
+                <p class="info-text">Search and select multiple interests from the list below</p>
+                
+                <!-- SIMPLIFIED: Interest selection container -->
+                <div class="interest-container">
+                    <!-- Search Box -->
+                    <div class="interest-search">
+                        <input type="text" id="interestSearch" placeholder="Search interests...">
+                    </div>
+                    
+                    <!-- Interest Options Grid -->
+                    <div class="interest-options" id="interestOptions">
+                        <!-- Options will be populated by JavaScript -->
+                    </div>
+                    
+                    <!-- Selected Interests Display -->
+                    <div class="selected-interests" id="selectedInterests">
+                        <!-- Selected items will appear here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Level -->
+            <div class="field form-section" style="animation-delay: 0.2s">
+                <label for="educationLevel"><i class="fas fa-graduation-cap"></i> Education Level</label>
+                <div class="input-with-icon">
+                    <select id="educationLevel" name="educationLevel">
+                        <option value="">Select your education level</option>
+                        <option value="10th">10th Grade</option>
+                        <option value="12th">12th Grade</option>
+                        <option value="professional certificate">Professional Certificate</option>
+                        <option value="in college (undergraduate)">In College (Undergraduate)</option>
+                        <option value="graduated">Graduated</option>
+                        <option value="postgraduate">Postgraduate</option>
+                        <option value="diploma">Diploma</option>
+                        <option value="doctorate">Doctorate</option>
+                        <option value="post doctorate">Post Doctorate</option>
+                    </select>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+
+            <!-- Goals Section -->
+            <div class="field form-section" style="animation-delay: 0.3s">
+                <label for="goals"><i class="fas fa-bullseye"></i> Career Goals</label>
+                <input type="text" id="goals" name="goals" placeholder="What do you dream of becoming?">
+                <p class="info-text">Select your career aspirations from our recommendations or write your own</p>
+                
+                <div class="recommendations-container" id="dynamic-recommendations">
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="Software Engineer"> <i class="fas fa-code"></i> Software Engineer
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="Graphic Designer"> <i class="fas fa-paint-brush"></i> Graphic Designer
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="Data Scientist"> <i class="fas fa-chart-line"></i> Data Scientist
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="Teacher"> <i class="fas fa-chalkboard-teacher"></i> Teacher
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="AI Engineer"> <i class="fas fa-robot"></i> AI Engineer
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="Web Developer"> <i class="fas fa-laptop-code"></i> Web Developer
+                    </label>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="field form-section" style="animation-delay: 0.4s">
+                <label for="skill"><i class="fas fa-tools"></i> Your Skills</label>
+                <input type="text" id="skill" name="skill" readonly placeholder="Select your skills from below">
+                
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="Digital Literacy"> <i class="fas fa-laptop"></i> Digital Literacy
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="Software Development"> <i class="fas fa-cogs"></i> Software Development
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="Front-End Development"> <i class="fab fa-html5"></i> Front-End Development
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="Node.js"> <i class="fab fa-node-js"></i> Node.js
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="AngularJS"> <i class="fab fa-angular"></i> AngularJS
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="Java"> <i class="fab fa-java"></i> Java
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="HTML5"> <i class="fab fa-html5"></i> HTML5
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="Object-Oriented Programming"> <i class="fas fa-object-group"></i> OOP
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="Programming"> <i class="fas fa-keyboard"></i> Programming
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="Web Application Development"> <i class="fas fa-globe"></i> Web App Development
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="Adobe Illustrator"> <i class="fas fa-palette"></i> Adobe Illustrator
+                    </label>
+                </div>
+            </div>
+
+            <!-- Work Experience -->
+            <div class="field form-section" style="animation-delay: 0.5s">
+                <label><i class="fas fa-briefcase"></i> Work Experience</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="jobExperience" value="yes"> <i class="fas fa-check-circle"></i> Yes, I have experience
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="jobExperience" value="no"> <i class="fas fa-times-circle"></i> No experience yet
+                    </label>
+                </div>
+
+                <div id="jobDetails" class="dynamic-section" style="display: none;">
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="jobType">Type of Job</label>
+                            <select id="jobType" name="jobType">
+                                <option value="">Select job type</option>
+                                <option value="fullTime">Full-time</option>
+                                <option value="partTime">Part-time</option>
+                                <option value="internship">Internship</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="organization">Organization</label>
+                            <input type="text" id="organization" name="organization" placeholder="Company/Organization name">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="fromDate">From Date</label>
+                            <input type="date" id="fromDate" name="fromDate">
+                        </div>
+                        <div class="field">
+                            <label for="toDate">To Date</label>
+                            <input type="date" id="toDate" name="toDate">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="field form-section" style="animation-delay: 0.6s">
+                <label><i class="fas fa-trophy"></i> Achievements</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="achievement" value="yes" id="achievement-yes"> <i class="fas fa-trophy"></i> Yes, I have achievements
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="achievement" value="no" id="achievement-no"> <i class="fas fa-times"></i> No achievements
+                    </label>
+                </div>
+
+                <div id="achievement-details" class="dynamic-section" style="display: none;">
+                    <div class="field">
+                        <label for="achievement-type">Achievement Type</label>
+                        <select id="achievement-type">
+                            <option value="">Select achievement type</option>
+                            <option value="international">International</option>
+                            <option value="national">National</option>
+                            <option value="state">State</option>
+                            <option value="district">District</option>
+                            <option value="academic">Academic</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="organisation">Organization</label>
+                            <input type="text" id="organisation" placeholder="Organizing body">
+                        </div>
+                        <div class="field">
+                            <label for="position">Position/Ranking</label>
+                            <input type="text" id="position" placeholder="e.g., 1st Prize, Gold Medal">
+                        </div>
+                    </div>
+                    
+                    <div class="field">
+                        <label for="date">Date</label>
+                        <input type="date" id="date">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Competition Exams - UPDATED VERSION -->
+            <div class="field form-section" style="animation-delay: 0.7s">
+                <label for="competition_exam"><i class="fas fa-award"></i> Competition Exams</label>
+                <input type="text" id="competition_exam" name="competition_exam" readonly placeholder="Selected exams and scores will appear here">
+                <p class="info-text">Add your competition exams and scores below</p>
+                
+                <!-- Competition Exams Container -->
+                <div class="competition-exams-container" id="competitionExamsContainer">
+                    <!-- Exam entries will be added here dynamically -->
+                    <div class="exam-entry" data-index="0">
+                        <div class="exam-row">
+                            <div class="input-with-icon">
+                                <select class="exam-select" data-index="0">
+                                    <option value="">Select exam</option>
+                                    <option value="JEE Main">JEE Main</option>
+                                    <option value="JEE Advanced">JEE Advanced</option>
+                                    <option value="BITSAT">BITSAT</option>
+                                    <option value="VITEEE">VITEEE</option>
+                                    <option value="SRMJEEE">SRMJEEE</option>
+                                    <option value="COMEDK">COMEDK</option>
+                                    <option value="MHT-CET">MHT-CET</option>
+                                    <option value="AP EAMCET">AP EAMCET</option>
+                                    <option value="TS EAMCET">TS EAMCET</option>
+                                    <option value="WBJEE">WBJEE</option>
+                                    <option value="KIITEE">KIITEE</option>
+                                    <option value="NEET">NEET</option>
+                                    <option value="CLAT">CLAT</option>
+                                    <option value="NATA">NATA</option>
+                                    <option value="NID">NID</option>
+                                    <option value="CAT">CAT</option>
+                                    <option value="GMAT">GMAT</option>
+                                    <option value="GRE">GRE</option>
+                                    <option value="IELTS">IELTS</option>
+                                    <option value="TOEFL">TOEFL</option>
+                                </select>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div>
+                                <input type="text" class="exam-score" data-index="0" placeholder="Enter score/rank">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Add More Exams Button -->
+                <button type="button" class="add-exam-btn" id="addExamBtn">
+                    <i class="fas fa-plus-circle"></i> Add Another Exam
+                </button>
+            </div>
+
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> Your form has been submitted successfully! GENIE Mama is working on your career magic...
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn form-section" style="animation-delay: 0.8s">
+                <i class="fas fa-magic"></i> Submit Your Dreams to GENIE Mama
+            </button>
+        </form>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 4 + 1;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const duration = Math.random() * 10 + 10;
+                const delay = Math.random() * 5;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                particle.style.animation = `float ${duration}s ease-in-out infinite`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Interest data with icons
+        const interestOptions = [
+            { value: "Python", icon: "fab fa-python", label: "Python" },
+            { value: "Machine Learning", icon: "fas fa-brain", label: "Machine Learning" },
+            { value: "Data Analysis", icon: "fas fa-chart-bar", label: "Data Analysis" },
+            { value: "SQL", icon: "fas fa-database", label: "SQL" },
+            { value: "Data Visualization", icon: "fas fa-chart-line", label: "Data Visualization" },
+            { value: "R Programming", icon: "fas fa-chart-pie", label: "R Programming" },
+            { value: "Statistics", icon: "fas fa-calculator", label: "Statistics" },
+            { value: "Deep Learning", icon: "fas fa-robot", label: "Deep Learning" },
+            { value: "Big Data", icon: "fas fa-server", label: "Big Data" },
+            { value: "Data Mining", icon: "fas fa-digging", label: "Data Mining" },
+            { value: "Tableau", icon: "fas fa-eye", label: "Tableau" }
+        ];
+
+        // Competition exams data
+        const competitionExams = [
+            "JEE Main", "JEE Advanced", "BITSAT", "VITEEE", "SRMJEEE", 
+            "COMEDK", "MHT-CET", "AP EAMCET", "TS EAMCET", "WBJEE", "KIITEE",
+            "NEET", "CLAT", "NATA", "NID", "CAT", "GMAT", "GRE", "IELTS", "TOEFL"
+        ];
+
+        // Selected interests array
+        let selectedInterests = [];
+        // Competition exams array
+        let examEntries = [{}]; // Start with one empty entry
+
+        // Initialize interest selection
+        function initInterestSelection() {
+            const interestOptionsContainer = document.getElementById('interestOptions');
+            const searchInput = document.getElementById('interestSearch');
+            const selectedInterestsContainer = document.getElementById('selectedInterests');
+            const interestInput = document.getElementById('interest');
+            
+            // Populate interest options
+            function populateInterestOptions(filter = '') {
+                interestOptionsContainer.innerHTML = '';
+                const filteredOptions = interestOptions.filter(option => 
+                    option.label.toLowerCase().includes(filter.toLowerCase())
+                );
+                
+                filteredOptions.forEach(option => {
+                    const isSelected = selectedInterests.includes(option.value);
+                    const optionElement = document.createElement('div');
+                    optionElement.className = `interest-option ${isSelected ? 'selected' : ''}`;
+                    optionElement.innerHTML = `
+                        <input type="checkbox" value="${option.value}" ${isSelected ? 'checked' : ''}>
+                        <i class="${option.icon}"></i>
+                        <span>${option.label}</span>
+                    `;
+                    
+                    // Click on entire option toggles checkbox
+                    optionElement.addEventListener('click', function(e) {
+                        if (e.target.type !== 'checkbox') {
+                            const checkbox = this.querySelector('input[type="checkbox"]');
+                            checkbox.checked = !checkbox.checked;
+                            handleInterestChange(checkbox);
+                        }
+                    });
+                    
+                    // Checkbox change event
+                    const checkbox = optionElement.querySelector('input[type="checkbox"]');
+                    checkbox.addEventListener('change', function() {
+                        handleInterestChange(this);
+                    });
+                    
+                    interestOptionsContainer.appendChild(optionElement);
+                });
+            }
+            
+            // Handle interest selection/deselection
+            function handleInterestChange(checkbox) {
+                const value = checkbox.value;
+                const optionElement = checkbox.closest('.interest-option');
+                
+                if (checkbox.checked) {
+                    if (!selectedInterests.includes(value)) {
+                        selectedInterests.push(value);
+                        optionElement.classList.add('selected');
+                    }
+                } else {
+                    selectedInterests = selectedInterests.filter(item => item !== value);
+                    optionElement.classList.remove('selected');
+                }
+                
+                updateSelectedInterestsDisplay();
+                updateInterestInput();
+            }
+            
+            // Update selected interests display
+            function updateSelectedInterestsDisplay() {
+                selectedInterestsContainer.innerHTML = '';
+                
+                selectedInterests.forEach(value => {
+                    const option = interestOptions.find(opt => opt.value === value);
+                    if (option) {
+                        const tag = document.createElement('div');
+                        tag.className = 'selected-interest';
+                        tag.innerHTML = `
+                            <i class="${option.icon}"></i>
+                            <span>${option.label}</span>
+                            <i class="fas fa-times remove-btn" data-value="${option.value}"></i>
+                        `;
+                        
+                        // Remove button click
+                        const removeBtn = tag.querySelector('.remove-btn');
+                        removeBtn.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            removeInterest(option.value);
+                        });
+                        
+                        selectedInterestsContainer.appendChild(tag);
+                    }
+                });
+                
+                // Show message if no interests selected
+                if (selectedInterests.length === 0) {
+                    selectedInterestsContainer.innerHTML = 
+                        '<div class="info-text">No interests selected yet. Click on options above to select.</div>';
+                }
+            }
+            
+            // Remove an interest
+            function removeInterest(value) {
+                selectedInterests = selectedInterests.filter(item => item !== value);
+                
+                // Uncheck in options
+                const checkboxes = document.querySelectorAll('.interest-option input[type="checkbox"]');
+                checkboxes.forEach(cb => {
+                    if (cb.value === value) {
+                        cb.checked = false;
+                        cb.closest('.interest-option').classList.remove('selected');
+                    }
+                });
+                
+                updateSelectedInterestsDisplay();
+                updateInterestInput();
+            }
+            
+            // Update the hidden input field
+            function updateInterestInput() {
+                interestInput.value = selectedInterests.join(', ');
+            }
+            
+            // Search functionality
+            searchInput.addEventListener('input', function(e) {
+                populateInterestOptions(e.target.value);
+            });
+            
+            // Clear search on Escape key
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    this.value = '';
+                    populateInterestOptions();
+                }
+            });
+            
+            // Initialize
+            populateInterestOptions();
+            updateSelectedInterestsDisplay();
+            
+            // Load any existing values
+            const existingValue = interestInput.value;
+            if (existingValue) {
+                selectedInterests = existingValue.split(',').map(item => item.trim()).filter(item => item);
+                updateSelectedInterestsDisplay();
+                populateInterestOptions();
+            }
+        }
+
+        // Initialize competition exams functionality
+        function initCompetitionExams() {
+            const container = document.getElementById('competitionExamsContainer');
+            const addBtn = document.getElementById('addExamBtn');
+            const competitionInput = document.getElementById('competition_exam');
+            
+            // Update the competition input field
+            function updateCompetitionInput() {
+                const entries = [];
+                const examSelects = container.querySelectorAll('.exam-select');
+                const examScores = container.querySelectorAll('.exam-score');
+                
+                examSelects.forEach((select, index) => {
+                    const exam = select.value;
+                    const score = examScores[index]?.value || '';
+                    
+                    if (exam && score) {
+                        entries.push(`${exam}: ${score}`);
+                    } else if (exam) {
+                        entries.push(`${exam}`);
+                    }
+                });
+                
+                competitionInput.value = entries.join('; ');
+            }
+            
+            // Create a new exam entry
+            function createExamEntry(index) {
+                const entry = document.createElement('div');
+                entry.className = 'exam-entry';
+                entry.dataset.index = index;
+                
+                entry.innerHTML = `
+                    <div class="exam-row">
+                        <div class="input-with-icon">
+                            <select class="exam-select" data-index="${index}">
+                                <option value="">Select exam</option>
+                                ${competitionExams.map(exam => 
+                                    `<option value="${exam}">${exam}</option>`
+                                ).join('')}
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div>
+                            <input type="text" class="exam-score" data-index="${index}" placeholder="Enter score/rank">
+                        </div>
+                    </div>
+                    ${index > 0 ? `
+                        <button type="button" class="remove-exam-btn" data-index="${index}">
+                            <i class="fas fa-trash"></i> Remove Exam
+                        </button>
+                    ` : ''}
+                `;
+                
+                // Add event listeners
+                const select = entry.querySelector('.exam-select');
+                const scoreInput = entry.querySelector('.exam-score');
+                const removeBtn = entry.querySelector('.remove-exam-btn');
+                
+                select.addEventListener('change', updateCompetitionInput);
+                scoreInput.addEventListener('input', updateCompetitionInput);
+                
+                if (removeBtn) {
+                    removeBtn.addEventListener('click', function() {
+                        removeExamEntry(index);
+                    });
+                }
+                
+                return entry;
+            }
+            
+            // Remove an exam entry
+            function removeExamEntry(index) {
+                const entry = container.querySelector(`.exam-entry[data-index="${index}"]`);
+                if (entry) {
+                    entry.remove();
+                    updateEntryIndices();
+                    updateCompetitionInput();
+                }
+            }
+            
+            // Update indices after removal
+            function updateEntryIndices() {
+                const entries = container.querySelectorAll('.exam-entry');
+                entries.forEach((entry, newIndex) => {
+                    entry.dataset.index = newIndex;
+                    
+                    const select = entry.querySelector('.exam-select');
+                    const scoreInput = entry.querySelector('.exam-score');
+                    const removeBtn = entry.querySelector('.remove-exam-btn');
+                    
+                    if (select) select.dataset.index = newIndex;
+                    if (scoreInput) scoreInput.dataset.index = newIndex;
+                    if (removeBtn) {
+                        removeBtn.dataset.index = newIndex;
+                        removeBtn.style.display = newIndex > 0 ? 'inline-flex' : 'none';
+                    }
+                });
+            }
+            
+            // Add new exam entry
+            addBtn.addEventListener('click', function() {
+                const newIndex = container.querySelectorAll('.exam-entry').length;
+                const newEntry = createExamEntry(newIndex);
+                container.appendChild(newEntry);
+                
+                // Scroll to the new entry
+                setTimeout(() => {
+                    newEntry.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            });
+            
+            // Initialize with one entry
+            container.innerHTML = '';
+            const initialEntry = createExamEntry(0);
+            container.appendChild(initialEntry);
+            
+            // Load any existing values
+            const existingValue = competitionInput.value;
+            if (existingValue && existingValue.trim() !== '') {
+                const entries = existingValue.split(';').map(entry => entry.trim());
+                
+                entries.forEach((entry, index) => {
+                    if (index > 0) {
+                        addBtn.click();
+                    }
+                    
+                    const [exam, ...scoreParts] = entry.split(':');
+                    const score = scoreParts.join(':').trim();
+                    
+                    const select = container.querySelector(`.exam-select[data-index="${index}"]`);
+                    const scoreInput = container.querySelector(`.exam-score[data-index="${index}"]`);
+                    
+                    if (select && exam) {
+                        select.value = exam.trim();
+                    }
+                    
+                    if (scoreInput && score) {
+                        scoreInput.value = score;
+                    }
+                });
+            }
+        }
+
+        // Initialize particles and all components on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            initInterestSelection();
+            initCompetitionExams();
+            
+            // Initialize form sections animation
+            const sections = document.querySelectorAll('.form-section');
+            sections.forEach((section, index) => {
+                section.style.animationDelay = `${(index + 1) * 0.1}s`;
+            });
+            
+            // Initialize other form handlers
+            initOtherFormHandlers();
+        });
+
+        // Initialize other form handlers
+        function initOtherFormHandlers() {
+            // Goals checkboxes handler
+            document.querySelectorAll('#dynamic-recommendations input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener("change", handleCheckboxChange);
+            });
+
+            // Skills checkboxes handler
+            document.querySelectorAll('.checkbox-group input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener("change", handleSkillsCheckboxChange);
+            });
+
+            // Job experience toggle
+            document.querySelectorAll('input[name="jobExperience"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const jobDetails = document.getElementById('jobDetails');
+                    jobDetails.style.display = this.value === 'yes' ? 'block' : 'none';
+                });
+            });
+
+            // Achievements toggle
+            $('input[name="achievement"]').change(function() {
+                $('#achievement-details').toggle($(this).val() === "yes");
+            });
+        }
+
+        // Goals checkboxes handler
+        function handleCheckboxChange() {
+            const checkboxes = document.querySelectorAll('#dynamic-recommendations input[type="checkbox"]');
+            const selectedRecommendations = Array.from(checkboxes)
+                .filter(checkbox => checkbox.checked)
+                .map(checkbox => checkbox.value);
+            document.getElementById("goals").value = selectedRecommendations.join(", ");
+        }
+
+        // Skills checkboxes handler
+        function handleSkillsCheckboxChange() {
+            const checkboxes = document.querySelectorAll('.checkbox-group input[type="checkbox"]');
+            const selectedSkills = Array.from(checkboxes)
+                .filter(checkbox => checkbox.checked)
+                .map(checkbox => checkbox.value);
+            document.getElementById("skill").value = selectedSkills.join(", ");
+        }
+
+        // Form submission with enhanced animation
+        document.getElementById("studentForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            
+            // Show preloader with animation
+            const preloader = document.createElement("div");
+            preloader.id = "preloader";
+            preloader.style.display = 'flex';
+            preloader.innerHTML = `
+                <div class="spinner"></div>
+                <p>GENIE Mama is analyzing your dreams...</p>
+            `;
+            document.body.appendChild(preloader);
+            
+            // Add some random sparkles around the submit button
+            const button = document.querySelector('.submit-btn');
+            const buttonRect = button.getBoundingClientRect();
+            
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.style.cssText = `
+                        position: fixed;
+                        width: 6px;
+                        height: 6px;
+                        background: #FFD700;
+                        border-radius: 50%;
+                        pointer-events: none;
+                        z-index: 1000;
+                        left: ${buttonRect.left + Math.random() * buttonRect.width}px;
+                        top: ${buttonRect.top + Math.random() * buttonRect.height}px;
+                        animation: sparkleAnimation 0.5s ease-out;
+                    `;
+                    document.body.appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 500);
+                }, i * 100);
+            }
+            
+            // Get form values
+            const goalsValue = document.getElementById("goals").value;
+            const skillsValue = document.getElementById("skill").value;
+            
+            // Determine redirect based on goals and skills
+            let redirectUrl = "ai_recommend.html"; // Default
+            
+            if (goalsValue.includes("Software Engineer") && 
+                (skillsValue.includes("Programming") || 
+                 skillsValue.includes("Web Application Development") || 
+                 skillsValue.includes("Software Development"))) {
+                redirectUrl = "ai_recommend.html";
+            } else if (goalsValue.includes("Data Scientist") && 
+                      (skillsValue.includes("Data Analysis") || 
+                       skillsValue.includes("Programming") || 
+                       skillsValue.includes("Object-Oriented Programming"))) {
+                redirectUrl = "ai_recommend.html";
+            } else if (goalsValue.includes("Graphic Designer") && 
+                      (skillsValue.includes("Adobe Illustrator") || 
+                       skillsValue.includes("Digital Literacy"))) {
+                redirectUrl = "ai_recommend.html";
+            }
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            successMessage.scrollIntoView({ behavior: 'smooth' });
+            
+            // Redirect after delay
+            setTimeout(function() {
+                window.location.href = redirectUrl;
+            }, 3000);
+        });
+
+        // Add hover effect to checkboxes and radio buttons
+        document.querySelectorAll('.checkbox-label, .radio-label').forEach(label => {
+            label.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+                this.style.boxShadow = '0 5px 15px rgba(255, 215, 0, 0.2)';
+            });
+            
+            label.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'none';
+            });
+        });
+
+        // Add focus effects to inputs
+        document.querySelectorAll('input, select').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.01)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+
+        // Add keyframe animation for sparkles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes sparkleAnimation {
+                0% { opacity: 0; transform: scale(0); }
+                50% { opacity: 1; transform: scale(1.5); }
+                100% { opacity: 0; transform: scale(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

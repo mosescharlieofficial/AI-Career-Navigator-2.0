@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Career Pathfinder - Discover Your Professional Journey</title>
+    <title>GENIE MAMA - Your AI Career Genie</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -13,712 +13,1024 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        :root {
-            --primary: #4361ee;
-            --secondary: #3a0ca3;
-            --accent: #4cc9f0;
-            --light: #f8f9fa;
-            --dark: #212529;
-            --success: #4bb543;
+        body {
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
         }
 
-        body {
-            background-color: #f5f7ff;
-            color: var(--dark);
-            line-height: 1.6;
+        /* Video Background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .video-background video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        /* Dark overlay for better text readability */
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 27, 58, 0.7);
+            z-index: -1;
+        }
+
+        /* Optional: Gradient overlay for extra magical effect */
+        .gradient-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(15, 27, 58, 0.3) 0%, 
+                rgba(44, 27, 77, 0.4) 50%, 
+                rgba(74, 35, 90, 0.3) 100%);
+            z-index: -1;
         }
 
         .container {
-            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header Styles */
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 1rem 0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .navbar {
+            padding: 2rem;
+            min-height: 100vh;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
+            justify-content: center;
             align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            width: 100%;
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
-
-        .logo i {
-            font-size: 1.8rem;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 25px;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        .auth-buttons {
-            display: flex;
+            justify-content: center;
             gap: 15px;
+            margin-bottom: 1rem;
         }
 
-        .btn {
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-weight: 600;
+        .logo-icon {
+            font-size: 3rem;
+            color: #FFD700;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { 
+                text-shadow: 0 0 10px #FFD700;
+                transform: rotate(-5deg);
+            }
+            to { 
+                text-shadow: 0 0 20px #FF6B00, 0 0 30px #FFD700;
+                transform: rotate(5deg);
+            }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::before {
+            content: '✨';
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: twinkle 1.5s infinite;
+        }
+
+        h1::after {
+            content: '✨';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: twinkle 1.5s infinite reverse;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #e0e0ff;
+            text-shadow: 0 0 10px rgba(224, 224, 255, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .lamp-container {
+            position: relative;
+            margin: 2rem 0;
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.5);
             cursor: pointer;
             transition: all 0.3s ease;
-            border: none;
+            backdrop-filter: blur(5px);
+            animation: pulse 2s infinite;
         }
 
-        .btn-outline {
-            background: transparent;
-            border: 2px solid white;
-            color: white;
+        @keyframes pulse {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); 
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(255, 215, 0, 0.7); 
+            }
         }
 
-        .btn-outline:hover {
-            background: white;
-            color: var(--primary);
+        .lamp-container:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.7);
+            animation: none;
+            background: rgba(0, 0, 0, 0.6);
         }
 
-        .btn-primary {
-            background: var(--accent);
-            color: white;
+        .lamp {
+            font-size: 8rem;
+            color: #FFD700;
+            animation: float 3s ease-in-out infinite;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+            position: relative;
+            z-index: 10;
         }
 
-        .btn-primary:hover {
-            background: #3ab0d6;
-            transform: translateY(-2px);
+        .lamp-text {
+            margin-top: 1rem;
+            font-size: 1.5rem;
+            color: #FFD700;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            animation: textGlow 2s infinite alternate;
         }
 
-        /* Hero Section */
-        .hero {
-            padding: 5rem 0;
-            background: linear-gradient(rgba(67, 97, 238, 0.05), rgba(67, 97, 238, 0.05)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234361ee" opacity="0.05"/><path d="M0 50 L100 50 M50 0 L50 100" stroke="%234361ee" stroke-width="1" opacity="0.1"/></svg>');
-            text-align: center;
+        @keyframes textGlow {
+            from { 
+                text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); 
+            }
+            to { 
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 
+                            0 0 30px rgba(255, 107, 0, 0.6); 
+            }
         }
 
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            color: var(--secondary);
-            line-height: 1.2;
+        .smoke {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 0;
+            background: linear-gradient(to top, rgba(255,255,255,0.8), transparent);
+            border-radius: 50% 50% 0 0;
+            opacity: 0;
+            transition: all 2s ease;
+            z-index: 5;
         }
 
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 2rem;
-            color: #555;
+        .lamp-container.active .smoke {
+            height: 150px;
+            opacity: 0.7;
         }
 
-        /* Filter Section */
-        .filter-section {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            max-width: 900px;
-            margin: 0 auto;
+        .genie-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            margin: 2rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
         }
 
-        .filter-title {
-            text-align: center;
-            margin-bottom: 1.5rem;
-            color: var(--secondary);
-        }
-
-        .filter-form {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .form-group {
+        .genie {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 0;
+            background: linear-gradient(to bottom, #7B68EE, #4B0082);
+            border-radius: 50% 50% 0 0;
+            transition: all 1.5s ease;
             display: flex;
             flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow: hidden;
+            opacity: 0;
+            z-index: 5;
         }
 
-        .form-group label {
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: var(--dark);
+        .genie.active {
+            height: 280px;
+            opacity: 1;
         }
 
-        .form-control {
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 1rem;
+        .genie-head {
+            width: 60px;
+            height: 60px;
+            background: #FFD700;
+            border-radius: 50%;
+            margin-top: 10px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .genie-face {
+            width: 40px;
+            height: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .genie-eyes {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .genie-eye {
+            width: 8px;
+            height: 8px;
+            background: #333;
+            border-radius: 50%;
+            animation: blink 3s infinite;
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        .genie-mouth {
+            width: 20px;
+            height: 5px;
+            background: #333;
+            border-radius: 0 0 10px 10px;
+            margin-top: 5px;
+        }
+
+        .genie-speech {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            position: relative;
+            color: #333;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .genie-speech.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .genie-speech:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid rgba(255, 215, 0, 0.5);
+        }
+
+        .genie-text {
+            font-size: 1.3rem;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .wishes-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .wishes-container.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .wish-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 320px;
+            text-align: center;
             transition: all 0.3s ease;
+            border: 2px solid transparent;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
         }
 
-        .form-control:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.3);
-            outline: none;
+        .wish-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FF6B00, #FFD700);
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
-        .filter-btn {
-            grid-column: 1 / -1;
-            padding: 15px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 8px;
+        .wish-card:hover::before {
+            opacity: 0.3;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #FFD700;
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.4);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .wish-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: #FFD700;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .wish-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .wish-description {
             font-size: 1.1rem;
-            font-weight: 600;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: #e0e0ff;
+        }
+
+        .wish-btn {
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            color: #2c1b4d;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
             cursor: pointer;
             transition: all 0.3s ease;
-            margin-top: 10px;
-        }
-
-        .filter-btn:hover {
-            background: var(--secondary);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
-        }
-
-        /* Featured Stories */
-        .featured-section {
-            padding: 5rem 0;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-            color: var(--secondary);
-        }
-
-        .stories-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .story-card {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .story-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .story-img {
-            height: 200px;
-            background-size: cover;
-            background-position: center;
-        }
-
-        .story-content {
-            padding: 1.5rem;
-        }
-
-        .story-profession {
-            display: inline-block;
-            background: var(--accent);
-            color: white;
-            padding: 5px 12px;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-
-        .story-name {
-            font-size: 1.3rem;
-            margin-bottom: 5px;
-            color: var(--secondary);
-        }
-
-        .story-location {
-            color: #777;
-            margin-bottom: 10px;
             display: flex;
             align-items: center;
-            gap: 5px;
-        }
-
-        .story-excerpt {
-            margin-bottom: 15px;
-            color: #555;
-        }
-
-        .read-more {
-            display: inline-block;
-            color: var(--primary);
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .read-more:hover {
-            color: var(--secondary);
-        }
-
-        /* Stats Section */
-        .stats-section {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 4rem 0;
-            text-align: center;
-        }
-
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 30px;
-        }
-
-        .stat-item {
-            padding: 20px;
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .stat-label {
-            font-size: 1.1rem;
-            opacity: 0.9;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            padding: 5rem 0;
-            text-align: center;
-            background: var(--light);
-        }
-
-        .cta-content {
-            max-width: 700px;
+            justify-content: center;
+            gap: 10px;
             margin: 0 auto;
+            position: relative;
+            overflow: hidden;
         }
 
-        .cta-title {
-            font-size: 2.2rem;
-            margin-bottom: 1rem;
-            color: var(--secondary);
+        .wish-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
         }
 
-        .cta-buttons {
+        .wish-btn:hover::before {
+            left: 100%;
+        }
+
+        .wish-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.7);
+        }
+
+        .genie-controls {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 1rem;
             margin-top: 2rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
         }
 
-        /* Footer */
-        footer {
-            background: var(--dark);
-            color: white;
-            padding: 4rem 0 2rem;
+        .genie-controls.active {
+            opacity: 1;
         }
 
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            margin-bottom: 3rem;
-        }
-
-        .footer-column h3 {
-            margin-bottom: 1.5rem;
-            font-size: 1.2rem;
-            color: var(--accent);
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 10px;
-        }
-
-        .footer-links a {
-            color: #bbb;
-            text-decoration: none;
+        .control-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #FFD700;
+            color: #FFD700;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
             transition: all 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: white;
-            padding-left: 5px;
-        }
-
-        .social-links {
             display: flex;
-            gap: 15px;
-            margin-top: 20px;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(5px);
         }
 
-        .social-links a {
+        .control-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a0a0c0;
+            width: 100%;
+            backdrop-filter: blur(5px);
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .feature:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+
+        .feature i {
+            color: #FFD700;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(-50%); }
+            50% { transform: translateY(-15px) translateX(-50%); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h1::before,
+            h1::after {
+                display: none;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .wish-card {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .genie-text {
+                font-size: 1.1rem;
+            }
+            
+            .lamp {
+                font-size: 6rem;
+            }
+            
+            .video-background video {
+                display: none;
+            }
+            
+            /* Fallback background for mobile */
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, #0f1b3a, #2c1b4d, #4a235a);
+                z-index: -3;
+            }
+        }
+
+        /* Video controls fallback */
+        .video-fallback {
+            display: none;
+        }
+
+        /* Animation for page load */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container > * {
+            animation: slideUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .container > *:nth-child(1) { animation-delay: 0.1s; }
+        .container > *:nth-child(2) { animation-delay: 0.3s; }
+        .container > *:nth-child(3) { animation-delay: 0.5s; }
+        .container > *:nth-child(4) { animation-delay: 0.7s; }
+        .container > *:nth-child(5) { animation-delay: 0.9s; }
+        .container > *:nth-child(6) { animation-delay: 1.1s; }
+        .container > *:nth-child(7) { animation-delay: 1.3s; }
+
+        /* Volume control button */
+        .volume-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #FFD700;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            color: white;
+            color: #FFD700;
+            cursor: pointer;
+            z-index: 1000;
             transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
         }
 
-        .social-links a:hover {
-            background: var(--accent);
-            transform: translateY(-3px);
+        .volume-control:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.1);
         }
 
-        .copyright {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: #bbb;
-            font-size: 0.9rem;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .navbar {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            .nav-links {
-                gap: 15px;
-            }
-
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-
-            .filter-form {
-                grid-template-columns: 1fr;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .auth-buttons {
-                margin-top: 10px;
-            }
+        .volume-control i {
+            font-size: 1.5rem;
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container">
-            <nav class="navbar">
-                <div class="logo">
-                    <i class="fas fa-compass"></i>
-                    <span>Career Path finder</span>
-                </div>
-                <div class="nav-links">
-                    <a href="#">Home</a>
-                    <a href="#">Browse</a>
-                    <a href="#">Success Stories</a>
-                    <a href="#">Resources</a>
-                    <a href="#">About</a>
-                </div>
-                <div class="auth-buttons">
-                    <button class="btn btn-outline">Login</button>
-                    <button class="btn btn-primary">Sign Up</button>
-                </div>
-            </nav>
-        </div>
-    </header>
+    <!-- Video Background -->
+    <div class="video-background">
+        <video id="bgVideo" autoplay muted loop playsinline>
+            <source src="landing.mp4" type="video/mp4">
+            <source src="landing.webm" type="video/webm">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    
+    <!-- Overlay for better readability -->
+    <div class="video-overlay"></div>
+    <div class="gradient-overlay"></div>
+    
+    <!-- Volume Control -->
+    <div class="volume-control" id="volumeControl">
+        <i class="fas fa-volume-up"></i>
+    </div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <h1>Find Your Path. Get Inspired by Real Success Stories.</h1>
-            <p>Discover how professionals from your region achieved their dreams. Explore career paths, learn from their journeys, and make informed decisions about your future.</p>
-            
-            <!-- Filter Section -->
-            <div class="filter-section">
-                <h2 class="filter-title">Find Professionals in Your Field</h2>
-                <form class="filter-form">
-                    <div class="form-group">
-                        <label for="profession">Profession</label>
-                        <select id="profession" class="form-control">
-                            <option value="">Select a profession</option>
-                            <option value="doctor">Doctor</option>
-                            <option value="scientist">Scientist</option>
-                            <option value="engineer">Engineer</option>
-                            <option value="teacher">Teacher</option>
-                            <option value="business">Business Professional</option>
-                            <option value="government">Government Employee</option>
-                            <option value="researcher">Researcher</option>
-                            <option value="artist">Artist</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="specialization">Specialization (Optional)</label>
-                        <select id="specialization" class="form-control">
-                            <option value="">Select specialization</option>
-                            <option value="cardiology">Cardiology</option>
-                            <option value="data-science">Data Science</option>
-                            <option value="software">Software Engineering</option>
-                            <option value="highschool">High School Teacher</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="country">Country</label>
-                        <select id="country" class="form-control">
-                            <option value="">Select country</option>
-                            <option value="india">India</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="state">State/Region</label>
-                        <select id="state" class="form-control">
-                            <option value="">Select state</option>
-                            <option value="maharashtra">Maharashtra</option>
-                            <option value="karnataka">Karnataka</option>
-                            <option value="tamilnadu">Tamil Nadu</option>
-                            <option value="delhi">Delhi</option>
-                            <option value="up">Uttar Pradesh</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="city">City/District</label>
-                        <select id="city" class="form-control">
-                            <option value="">Select city</option>
-                            <option value="mumbai">Mumbai</option>
-                            <option value="pune">Pune</option>
-                            <option value="bangalore">Bangalore</option>
-                            <option value="chennai">Chennai</option>
-                            <option value="hyderabad">Hyderabad</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="area">Area/Town (Optional)</label>
-                        <input type="text" id="area" class="form-control" placeholder="Enter your town or area">
-                    </div>
-                    <button type="submit" class="filter-btn">
-                        <i class="fas fa-search"></i> Find Inspiration
-                    </button>
-                </form>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-hat-wizard logo-icon"></i>
+                <h1>GENIE MAMA</h1>
             </div>
-        </div>
-    </section>
+            <p class="tagline">Your Wish is My Command - For Your Career!</p>
+        </header>
 
-    <!-- Featured Stories Section -->
-    <section class="featured-section">
-        <div class="container">
-            <h2 class="section-title">Featured Success Stories</h2>
-            <div class="stories-grid">
-                <!-- Story 1 -->
-                <div class="story-card">
-                    <div class="story-img" style="background-color: #4cc9f0;"></div>
-                    <div class="story-content">
-                        <span class="story-profession">Data Scientist</span>
-                        <h3 class="story-name">Dr. Anita Sharma</h3>
-                        <p class="story-location"><i class="fas fa-map-marker-alt"></i> Bangalore, Karnataka</p>
-                        <p class="story-excerpt">From a small town in Karnataka to leading AI research at a global tech company...</p>
-                        <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-                
-                <!-- Story 2 -->
-                <div class="story-card">
-                    <div class="story-img" style="background-color: #4361ee;"></div>
-                    <div class="story-content">
-                        <span class="story-profession">Cardiologist</span>
-                        <h3 class="story-name">Dr. Rajiv Mehta</h3>
-                        <p class="story-location"><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra</p>
-                        <p class="story-excerpt">Overcame financial challenges to become a leading heart specialist...</p>
-                        <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-                
-                <!-- Story 3 -->
-                <div class="story-card">
-                    <div class="story-img" style="background-color: #3a0ca3;"></div>
-                    <div class="story-content">
-                        <span class="story-profession">High School Teacher</span>
-                        <h3 class="story-name">Ms. Priya Nair</h3>
-                        <p class="story-location"><i class="fas fa-map-marker-alt"></i> Kochi, Kerala</p>
-                        <p class="story-excerpt">Transformed education in her community through innovative teaching methods...</p>
-                        <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
+        <div class="lamp-container" id="lampContainer">
+            <div class="lamp">
+                <i class="fas fa-lamp"></i>
+                <div class="smoke"></div>
             </div>
+            <p class="lamp-text">CLICK THE GOLDEN LAMP TO SUMMON GENIE MAMA!</p>
         </div>
-    </section>
 
-    <!-- Stats Section -->
-    <section class="stats-section">
-        <div class="container">
-            <div class="stats-container">
-                <div class="stat-item">
-                    <div class="stat-number">50+</div>
-                    <div class="stat-label">Success Stories</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">50+</div>
-                    <div class="stat-label">Professional Fields</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">100+</div>
-                    <div class="stat-label">Cities & Towns</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">10,000+</div>
-                    <div class="stat-label">Students Inspired</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <div class="cta-content">
-                <h2 class="cta-title">Ready to Discover Your Career Path?</h2>
-                <p>Join thousands of students who have found inspiration and guidance through real success stories from professionals in their regions.</p>
-                <div class="cta-buttons">
-                    <button class="btn btn-primary" style="padding: 12px 30px;">Browse All Stories</button>
-                    <button class="btn btn-outline" style="padding: 12px 30px; color: var(--primary); border-color: var(--primary);">Sign Up Free</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>CareerPathfinder</h3>
-                    <p>Helping students discover their career paths through real success stories from professionals in their regions.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <div class="genie-container">
+            <div class="genie" id="genie">
+                <div class="genie-head">
+                    <div class="genie-face">
+                        <div class="genie-eyes">
+                            <div class="genie-eye"></div>
+                            <div class="genie-eye"></div>
+                        </div>
+                        <div class="genie-mouth"></div>
                     </div>
                 </div>
-                <div class="footer-column">
-                    <h3>Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#">Browse Professionals</a></li>
-                        <li><a href="#">Success Stories</a></li>
-                        <li><a href="#">Career Resources</a></li>
-                        <li><a href="#">About Us</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Professions</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">Doctors</a></li>
-                        <li><a href="#">Scientists</a></li>
-                        <li><a href="#">Engineers</a></li>
-                        <li><a href="#">Teachers</a></li>
-                        <li><a href="#">Business Professionals</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Contact Us</h3>
-                    <ul class="footer-links">
-                        <li><i class="fas fa-envelope"></i> mosescharlieofficial@gmail.com</li>
-                        <li><i class="fas fa-phone"></i> +91-6301039924</li>
-                        <li><i class="fas fa-map-marker-alt"></i> IITB Powai, Mumbai, Maharashtra</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2023 CareerPathfinder. All rights reserved.</p>
             </div>
         </div>
-    </footer>
+
+        <div class="genie-speech" id="genieSpeech">
+            <p class="genie-text" id="genieText">
+                Rub the magic lamp to summon me!
+            </p>
+        </div>
+
+        <div class="wishes-container" id="wishesContainer">
+            <div class="wish-card" data-wish="guidance">
+                <i class="fas fa-crystal-ball wish-icon"></i>
+                <h2 class="wish-title">Career Guidance</h2>
+                <p class="wish-description">
+                    Not sure which career fits you? Let me analyze your strengths and passions to reveal your perfect career matches.
+                </p>
+                <button class="wish-btn" id="guidanceBtn">
+                    <i class="fas fa-crystal-ball"></i> Make This Wish
+                </button>
+            </div>
+
+            <div class="wish-card" data-wish="roadmap">
+                <i class="fas fa-map wish-icon"></i>
+                <h2 class="wish-title">Career Roadmap</h2>
+                <p class="wish-description">
+                    Know your destination but need the path? I'll create your personalized step-by-step journey with skills and milestones.
+                </p>
+                <button class="wish-btn" id="roadmapBtn">
+                    <i class="fas fa-map"></i> Make This Wish
+                </button>
+            </div>
+
+            <div class="wish-card" data-wish="stories">
+                <i class="fas fa-scroll wish-icon"></i>
+                <h2 class="wish-title">Success Stories</h2>
+                <p class="wish-description">
+                    See how others from your region turned their dreams into reality. Real stories, real people, real possibilities.
+                </p>
+                <button class="wish-btn" id="storiesBtn">
+                    <i class="fas fa-scroll"></i> Make This Wish
+                </button>
+            </div>
+        </div>
+
+        <div class="genie-controls" id="genieControls">
+            <button class="control-btn" id="moveLeft">
+                <i class="fas fa-arrow-left"></i> Move Left
+            </button>
+            <button class="control-btn" id="moveRight">
+                Move Right <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="control-btn" id="moveCenter">
+                <i class="fas fa-home"></i> Center
+            </button>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-robot"></i>
+                <span>AI-Powered Guidance</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Personalized Roadmaps</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-users"></i>
+                <span>Inspiring Stories</span>
+            </div>
+        </div>
+
+        <footer>
+            <p>GENIE MAMA - Your AI Career Genie | Empowering Students to Make Informed Career Decisions</p>
+            <p>© 2025 AI-Based Career Counseling System. All wishes reserved.</p>
+        </footer>
+    </div>
 
     <script>
-        // Simple JavaScript for form interaction
-        document.addEventListener('DOMContentLoaded', function() {
-            const professionSelect = document.getElementById('profession');
-            const specializationSelect = document.getElementById('specialization');
+        // DOM Elements
+        const lampContainer = document.getElementById('lampContainer');
+        const genie = document.getElementById('genie');
+        const genieSpeech = document.getElementById('genieSpeech');
+        const genieText = document.getElementById('genieText');
+        const wishesContainer = document.getElementById('wishesContainer');
+        const genieControls = document.getElementById('genieControls');
+        const moveLeftBtn = document.getElementById('moveLeft');
+        const moveRightBtn = document.getElementById('moveRight');
+        const moveCenterBtn = document.getElementById('moveCenter');
+        const bgVideo = document.getElementById('bgVideo');
+        const volumeControl = document.getElementById('volumeControl');
+        
+        // Wish buttons
+        const guidanceBtn = document.getElementById('guidanceBtn');
+        const roadmapBtn = document.getElementById('roadmapBtn');
+        const storiesBtn = document.getElementById('storiesBtn');
+
+        // Track if genie has been summoned
+        let genieSummoned = false;
+        let isMuted = true;
+
+        // Video volume control
+        volumeControl.addEventListener('click', function() {
+            isMuted = !isMuted;
+            bgVideo.muted = isMuted;
             
-            // Update specialization options based on profession selection
-            professionSelect.addEventListener('change', function() {
-                const profession = this.value;
-                
-                // Clear current options
-                specializationSelect.innerHTML = '<option value="">Select specialization</option>';
-                
-                // Add options based on profession
-                if (profession === 'doctor') {
-                    addOptions(specializationSelect, ['Cardiology', 'Neurology', 'Pediatrics', 'Dermatology', 'Oncology']);
-                } else if (profession === 'scientist') {
-                    addOptions(specializationSelect, ['Data Science', 'Biotechnology', 'Physics', 'Chemistry', 'Environmental Science']);
-                } else if (profession === 'engineer') {
-                    addOptions(specializationSelect, ['Software Engineering', 'Mechanical Engineering', 'Civil Engineering', 'Electrical Engineering']);
-                } else if (profession === 'teacher') {
-                    addOptions(specializationSelect, ['High School', 'College Professor', 'Elementary Education', 'Special Education']);
-                }
-            });
-            
-            function addOptions(selectElement, options) {
-                options.forEach(option => {
-                    const optionElement = document.createElement('option');
-                    optionElement.value = option.toLowerCase().replace(' ', '-');
-                    optionElement.textContent = option;
-                    selectElement.appendChild(optionElement);
-                });
+            if (isMuted) {
+                this.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                this.style.color = '#ff4444';
+            } else {
+                this.innerHTML = '<i class="fas fa-volume-up"></i>';
+                this.style.color = '#FFD700';
             }
             
-            // Form submission
-            const filterForm = document.querySelector('.filter-form');
-            filterForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const profession = document.getElementById('profession').value;
-                const country = document.getElementById('country').value;
-                
-                if (!profession || !country) {
-                    alert('Please select at least a profession and country to search.');
-                    return;
-                }
-                
-                // In a real application, this would redirect to search results
-                alert('Searching for professionals... This would redirect to results page in the actual application.');
+            // Add animation
+            this.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 300);
+        });
+
+        // Check if video can play
+        bgVideo.addEventListener('canplay', function() {
+            console.log("Video is ready to play");
+            this.play().catch(e => {
+                console.log("Autoplay prevented:", e);
+                // Show play button if autoplay is blocked
+                volumeControl.style.display = 'flex';
+                volumeControl.innerHTML = '<i class="fas fa-play"></i>';
+                volumeControl.onclick = function() {
+                    bgVideo.play();
+                    volumeControl.innerHTML = '<i class="fas fa-volume-up"></i>';
+                };
             });
         });
+
+        // Video error handling
+        bgVideo.addEventListener('error', function(e) {
+            console.error("Video error:", e);
+            // Fallback to gradient background
+            document.querySelector('.video-background').style.display = 'none';
+            document.body.style.background = 'linear-gradient(135deg, #0f1b3a, #2c1b4d, #4a235a)';
+        });
+
+        // Lamp click event - summon the genie
+        lampContainer.addEventListener('click', function() {
+            console.log("Lamp clicked!");
+            
+            // Add visual effect to video on lamp click
+            bgVideo.style.filter = 'brightness(1.2)';
+            setTimeout(() => {
+                bgVideo.style.filter = 'brightness(1)';
+            }, 500);
+            
+            if (!genieSummoned) {
+                // First click - summon the genie
+                lampContainer.classList.add('active');
+                
+                setTimeout(() => {
+                    genie.classList.add('active');
+                }, 500);
+                
+                setTimeout(() => {
+                    genieSpeech.classList.add('active');
+                    genieText.textContent = "Greetings, dreamer! I am GENIE MAMA, the guardian of career destinies. Every great journey begins with three wishes. Choose wisely!";
+                }, 1500);
+                
+                setTimeout(() => {
+                    wishesContainer.classList.add('active');
+                }, 2500);
+                
+                setTimeout(() => {
+                    genieControls.classList.add('active');
+                    genieSummoned = true;
+                }, 3000);
+            } else {
+                // Subsequent clicks - change genie message
+                genieText.textContent = "Your wish is my command! How may I assist you with your career journey today?";
+                
+                // Reset message after 3 seconds
+                setTimeout(() => {
+                    genieText.textContent = "Greetings, dreamer! I am GENIE MAMA, the guardian of career destinies. Every great journey begins with three wishes. Choose wisely!";
+                }, 3000);
+            }
+        });
+
+        // Wish card interactions
+        document.querySelectorAll('.wish-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const wishType = this.getAttribute('data-wish');
+                
+                // Add visual feedback
+                this.style.animation = 'none';
+                this.offsetHeight; // Trigger reflow
+                
+                // Change genie speech based on which wish was selected
+                if (wishType === 'guidance') {
+                    genieText.textContent = "Ah! The wish for self-discovery! Let's uncover your hidden talents and find your perfect career match!";
+                } else if (wishType === 'roadmap') {
+                    genieText.textContent = "A specific destination! Wise choice. Tell me your dream career, and I shall draw the magical map to get you there!";
+                } else if (wishType === 'stories') {
+                    genieText.textContent = "Stories of triumph! Let me show you heroes from your own lands who turned their dreams into reality!";
+                }
+                
+                // Move genie closer to the selected card
+                const cardRect = this.getBoundingClientRect();
+                const containerRect = wishesContainer.getBoundingClientRect();
+                const relativePosition = (cardRect.left + cardRect.width/2 - containerRect.left) / containerRect.width;
+                
+                genie.style.left = `${20 + relativePosition * 60}%`;
+                
+                // Reset after 5 seconds
+                setTimeout(() => {
+                    genieText.textContent = "Greetings, dreamer! I am GENIE MAMA, the guardian of career destinies. Every great journey begins with three wishes. Choose wisely!";
+                    genie.style.left = '50%';
+                }, 5000);
+            });
+        });
+
+        // Genie movement controls
+        moveLeftBtn.addEventListener('click', function() {
+            const currentLeft = parseFloat(genie.style.left) || 50;
+            genie.style.left = `${Math.max(10, currentLeft - 20)}%`;
+            genieText.textContent = "Moving to your left! Your wish is my command!";
+        });
+
+        moveRightBtn.addEventListener('click', function() {
+            const currentLeft = parseFloat(genie.style.left) || 50;
+            genie.style.left = `${Math.min(90, currentLeft + 20)}%`;
+            genieText.textContent = "Moving to your right! Your wish is my command!";
+        });
+
+        moveCenterBtn.addEventListener('click', function() {
+            genie.style.left = '50%';
+            genieText.textContent = "Returning to the center! How may I assist you?";
+        });
+
+        // Wish button click events for navigation
+        guidanceBtn.addEventListener('click', function(e) {
+            e.stopPropagation(); // Prevent card click event from firing
+            genieText.textContent = "Granting your wish for Career Guidance! Let's discover your perfect career path!";
+            
+            // Visual feedback
+            this.style.transform = 'scale(0.95)';
+            this.style.backgroundColor = '#4B0082';
+            this.style.color = '#FFD700';
+            
+            // Navigate after a short delay for visual effect
+            setTimeout(() => {
+                window.location.href = 'form.html';
+            }, 1000);
+        });
+
+        roadmapBtn.addEventListener('click', function(e) {
+            e.stopPropagation(); // Prevent card click event from firing
+            genieText.textContent = "Granting your wish for a Career Roadmap! Let's chart your path to success!";
+            
+            // Visual feedback
+            this.style.transform = 'scale(0.95)';
+            this.style.backgroundColor = '#4B0082';
+            this.style.color = '#FFD700';
+            
+            // Navigate after a short delay for visual effect
+            setTimeout(() => {
+                window.location.href = 'career_roadmap.html';
+            }, 1000);
+        });
+
+        storiesBtn.addEventListener('click', function(e) {
+            e.stopPropagation(); // Prevent card click event from firing
+            genieText.textContent = "Granting your wish for Success Stories! Let's find inspiration from those who've walked this path!";
+            
+            // Visual feedback
+            this.style.transform = 'scale(0.95)';
+            this.style.backgroundColor = '#4B0082';
+            this.style.color = '#FFD700';
+            
+            // Navigate after a short delay for visual effect
+            setTimeout(() => {
+                window.location.href = 'success_stories.html';
+            }, 1000);
+        });
+
+        // Optional: Add hover effects for wish buttons
+        [guidanceBtn, roadmapBtn, storiesBtn].forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 5px 20px rgba(255, 215, 0, 0.7)';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '';
+                // Reset style if it was clicked
+                if (this.style.backgroundColor === 'rgb(75, 0, 130)') {
+                    setTimeout(() => {
+                        this.style.transform = '';
+                        this.style.backgroundColor = '';
+                        this.style.color = '';
+                    }, 1000);
+                }
+            });
+        });
+
+        // Handle video loading and fallback
+        window.addEventListener('load', function() {
+            // Check if video loaded successfully
+            setTimeout(() => {
+                if (bgVideo.readyState === 0) {
+                    // Video didn't load, use fallback
+                    document.querySelector('.video-background').style.display = 'none';
+                    document.body.style.background = 'linear-gradient(135deg, #0f1b3a, #2c1b4d, #4a235a)';
+                }
+            }, 2000);
+        });
+
+        // Add touch support for mobile
+        document.addEventListener('touchstart', function() {}, {passive: true});
     </script>
 </body>
 </html>

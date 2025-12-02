@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Roadmap - GINI Mama</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f1b3a, #2c1b4d, #4a235a);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon {
+            font-size: 3rem;
+            color: #FFD700;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #FFD700; }
+            to { text-shadow: 0 0 20px #FF6B00, 0 0 30px #FFD700; }
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #e0e0ff;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFD700;
+            border: 2px solid #FFD700;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        .genie-speech {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            position: relative;
+            color: #333;
+        }
+
+        .genie-speech:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid rgba(255, 215, 0, 0.5);
+        }
+
+        .genie-text {
+            font-size: 1.3rem;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .career-search {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .search-box {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #FFD700;
+            border-radius: 50px 0 0 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .search-input::placeholder {
+            color: #e0e0ff;
+        }
+
+        .search-btn {
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            color: #2c1b4d;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 0 50px 50px 0;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: linear-gradient(to right, #FFA500, #FF8C00);
+        }
+
+        .career-categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 250px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: #FFD700;
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+        }
+
+        .category-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+        }
+
+        .category-desc {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #e0e0ff;
+        }
+
+        .roadmap-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 3rem 0;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            display: none;
+        }
+
+        .roadmap-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .roadmap-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .roadmap-title {
+            font-size: 2.5rem;
+            color: #FFD700;
+            margin-bottom: 1rem;
+        }
+
+        .roadmap-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .roadmap-step {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border-left: 5px solid #FFD700;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            background: #FFD700;
+            color: #2c1b4d;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-desc {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #e0e0ff;
+        }
+
+        .step-resources {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .resources-title {
+            font-size: 1.2rem;
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+
+        .resources-list {
+            list-style-type: none;
+        }
+
+        .resources-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .resources-list li:before {
+            content: '🔗';
+            position: absolute;
+            left: 0;
+        }
+
+        .resources-list a {
+            color: #e0e0ff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .resources-list a:hover {
+            color: #FFD700;
+            text-decoration: underline;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #FFD700;
+            color: #FFD700;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            color: #2c1b4d;
+            font-weight: bold;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a0a0c0;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .category-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .search-input {
+                border-radius: 50px;
+                margin-bottom: 1rem;
+            }
+            
+            .search-btn {
+                border-radius: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-hat-wizard logo-icon"></i>
+                <h1>GINI Mama</h1>
+            </div>
+            <p class="tagline">Your Career Roadmap - Step by Step to Success!</p>
+            
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Wishes
+            </a>
+        </header>
+
+        <div class="genie-speech">
+            <p class="genie-text">
+                "Ah! You seek a roadmap to your dream career! Tell me your destination, and I shall draw the magical map to get you there! Whether you know exactly what you want or need guidance, I'm here to help!"
+            </p>
+        </div>
+
+        <div class="career-search">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="Search for a career (e.g. Data Scientist, Doctor, Engineer...)">
+                <button class="search-btn">Find Roadmap</button>
+            </div>
+        </div>
+
+        <div class="career-categories">
+            <div class="category-card" data-career="software">
+                <i class="fas fa-laptop-code category-icon"></i>
+                <h3 class="category-title">Software Development</h3>
+                <p class="category-desc">Become a programmer, web developer, or software engineer</p>
+            </div>
+
+            <div class="category-card" data-career="medical">
+                <i class="fas fa-user-md category-icon"></i>
+                <h3 class="category-title">Medical Field</h3>
+                <p class="category-desc">Doctor, nurse, pharmacist, or medical researcher</p>
+            </div>
+
+            <div class="category-card" data-career="business">
+                <i class="fas fa-chart-line category-icon"></i>
+                <h3 class="category-title">Business & Management</h3>
+                <p class="category-desc">Entrepreneur, manager, analyst, or consultant</p>
+            </div>
+
+            <div class="category-card" data-career="engineering">
+                <i class="fas fa-cogs category-icon"></i>
+                <h3 class="category-title">Engineering</h3>
+                <p class="category-desc">Mechanical, civil, electrical, or chemical engineer</p>
+            </div>
+
+            <div class="category-card" data-career="creative">
+                <i class="fas fa-palette category-icon"></i>
+                <h3 class="category-title">Creative Arts</h3>
+                <p class="category-desc">Designer, artist, writer, or content creator</p>
+            </div>
+
+            <div class="category-card" data-career="education">
+                <i class="fas fa-graduation-cap category-icon"></i>
+                <h3 class="category-title">Education</h3>
+                <p class="category-desc">Teacher, professor, trainer, or education administrator</p>
+            </div>
+        </div>
+
+        <!-- Software Development Roadmap -->
+        <div class="roadmap-container" id="software-roadmap">
+            <div class="roadmap-header">
+                <h2 class="roadmap-title">Software Developer Roadmap</h2>
+                <p>Your journey to becoming a professional software developer</p>
+            </div>
+
+            <div class="roadmap-steps">
+                <div class="roadmap-step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Learn Programming Fundamentals</h3>
+                    <p class="step-desc">Start with basic programming concepts using Python or JavaScript. Understand variables, data types, loops, and functions.</p>
+                    <div class="step-resources">
+                        <h4 class="resources-title">Learning Resources:</h4>
+                        <ul class="resources-list">
+                            <li><a href="#">Codecademy - Python Course</a></li>
+                            <li><a href="#">freeCodeCamp - JavaScript Algorithms</a></li>
+                            <li><a href="#">Coursera - Programming Fundamentals</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="roadmap-step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Master Web Development</h3>
+                    <p class="step-desc">Learn HTML, CSS, and JavaScript for front-end development. Then explore back-end technologies like Node.js, databases, and APIs.</p>
+                    <div class="step-resources">
+                        <h4 class="resources-title">Learning Resources:</h4>
+                        <ul class="resources-list">
+                            <li><a href="#">MDN Web Docs</a></li>
+                            <li><a href="#">The Odin Project</a></li>
+                            <li><a href="#">Full Stack Open</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="roadmap-step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Build Projects & Portfolio</h3>
+                    <p class="step-desc">Create real-world projects to apply your skills. Build a portfolio website showcasing your best work.</p>
+                    <div class="step-resources">
+                        <h4 class="resources-title">Project Ideas:</h4>
+                        <ul class="resources-list">
+                            <li>Personal portfolio website</li>
+                            <li>Weather application</li>
+                            <li>Task management app</li>
+                            <li>E-commerce site</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="roadmap-step">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Prepare for Jobs & Internships</h3>
+                    <p class="step-desc">Practice coding interviews, create a resume, and start applying for internships or entry-level positions.</p>
+                    <div class="step-resources">
+                        <h4 class="resources-title">Job Resources:</h4>
+                        <ul class="resources-list">
+                            <li><a href="#">LeetCode for coding practice</a></li>
+                            <li><a href="#">LinkedIn for networking</a></li>
+                            <li><a href="#">AngelList for startup jobs</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn primary">
+                    <i class="fas fa-download"></i> Download PDF Roadmap
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-share-alt"></i> Share This Roadmap
+                </button>
+            </div>
+        </div>
+
+        <!-- Medical Field Roadmap -->
+        <div class="roadmap-container" id="medical-roadmap">
+            <div class="roadmap-header">
+                <h2 class="roadmap-title">Medical Doctor Roadmap</h2>
+                <p>Your path to becoming a licensed medical practitioner</p>
+            </div>
+
+            <div class="roadmap-steps">
+                <div class="roadmap-step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Complete Pre-Medical Education</h3>
+                    <p class="step-desc">Focus on science subjects in high school and pursue a bachelor's degree with pre-med requirements (Biology, Chemistry, Physics).</p>
+                </div>
+
+                <div class="roadmap-step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Prepare for Medical Entrance Exams</h3>
+                    <p class="step-desc">Study for and take required medical entrance exams (NEET in India, MCAT in other countries).</p>
+                </div>
+
+                <div class="roadmap-step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Complete Medical School</h3>
+                    <p class="step-desc">Earn your MBBS degree (5.5 years in India) or equivalent, covering both theoretical knowledge and practical training.</p>
+                </div>
+
+                <div class="roadmap-step">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Internship & Specialization</h3>
+                    <p class="step-desc">Complete a compulsory rotating internship and then pursue specialization through postgraduate studies.</p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn primary">
+                    <i class="fas fa-download"></i> Download PDF Roadmap
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-share-alt"></i> Share This Roadmap
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>GINI Mama - Your AI Career Genie | Empowering Students to Make Informed Career Decisions</p>
+            <p>© 2025 AI-Based Career Counseling System. All wishes reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Career category selection
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const careerType = this.getAttribute('data-career');
+                
+                // Hide all roadmaps
+                document.querySelectorAll('.roadmap-container').forEach(roadmap => {
+                    roadmap.classList.remove('active');
+                });
+                
+                // Show selected roadmap
+                document.getElementById(`${careerType}-roadmap`).classList.add('active');
+                
+                // Scroll to roadmap
+                document.getElementById(`${careerType}-roadmap`).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Search functionality
+        document.querySelector('.search-btn').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-input').value.toLowerCase();
+            
+            if (searchTerm) {
+                // Simple search logic - in a real app, this would be more sophisticated
+                let found = false;
+                
+                document.querySelectorAll('.category-card').forEach(card => {
+                    const careerType = card.getAttribute('data-career');
+                    const title = card.querySelector('.category-title').textContent.toLowerCase();
+                    const desc = card.querySelector('.category-desc').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || desc.includes(searchTerm)) {
+                        // Hide all roadmaps
+                        document.querySelectorAll('.roadmap-container').forEach(roadmap => {
+                            roadmap.classList.remove('active');
+                        });
+                        
+                        // Show matching roadmap
+                        document.getElementById(`${careerType}-roadmap`).classList.add('active');
+                        
+                        // Scroll to roadmap
+                        document.getElementById(`${careerType}-roadmap`).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        
+                        found = true;
+                    }
+                });
+                
+                if (!found) {
+                    alert("Sorry, I couldn't find a roadmap for that career. Try one of the categories above!");
+                }
+            } else {
+                alert("Please enter a career to search for!");
+            }
+        });
+
+        // Allow pressing Enter in search box
+        document.querySelector('.search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.querySelector('.search-btn').click();
+            }
+        });
+
+        // Action buttons functionality
+        document.querySelectorAll('.action-btn.primary').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert("In a real application, this would download a PDF roadmap for the selected career!");
+            });
+        });
+
+        document.querySelectorAll('.action-btn:not(.primary)').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert("In a real application, this would share the roadmap via social media or email!");
+            });
+        });
+    </script>
+</body>
+</html>

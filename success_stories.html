@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Stories - GENIE MAMA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --gold: #FFD700;
+            --purple: #4B0082;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f1b3a, #2c1b4d, #4a235a);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--purple), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+            color: var(--gold);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--gold); }
+            to { text-shadow: 0 0 20px #FF6B00, 0 0 30px var(--gold); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            text-align: center;
+            background: linear-gradient(rgba(67, 97, 238, 0.05), rgba(67, 97, 238, 0.05)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234361ee" opacity="0.05"/><path d="M0 50 L100 50 M50 0 L50 100" stroke="%234361ee" stroke-width="1" opacity="0.1"/></svg>');
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--gold), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #e0e0ff;
+        }
+
+        /* Genie Speech */
+        .genie-speech {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 2rem auto 3rem;
+            max-width: 800px;
+            border: 2px solid var(--gold);
+            position: relative;
+            color: #333;
+        }
+
+        .genie-speech:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid var(--gold);
+        }
+
+        .genie-text {
+            font-size: 1.3rem;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 2px solid var(--gold);
+            backdrop-filter: blur(10px);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .filter-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .filter-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .form-control {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-control:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3);
+            outline: none;
+        }
+
+        .filter-btn {
+            grid-column: 1 / -1;
+            padding: 15px;
+            background: linear-gradient(to right, var(--gold), var(--accent));
+            color: #2c1b4d;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .filter-btn:hover {
+            background: linear-gradient(to right, var(--accent), var(--gold));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Stories Section */
+        .featured-section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--gold);
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 3rem 0;
+        }
+
+        .story-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+        }
+
+        .story-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.1));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .story-person {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .person-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #2c1b4d;
+            font-weight: bold;
+        }
+
+        .person-info h3 {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .person-info .location {
+            font-size: 1rem;
+            color: #e0e0ff;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .story-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .story-tag {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--gold);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .story-body {
+            padding: 1.5rem;
+        }
+
+        .story-title {
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .story-title i {
+            color: var(--accent);
+        }
+
+        .story-content {
+            line-height: 1.6;
+            color: #e0e0ff;
+            margin-bottom: 1.5rem;
+        }
+
+        .journey-highlights {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .journey-highlights h4 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-item i {
+            color: var(--accent);
+        }
+
+        .quote {
+            font-style: italic;
+            color: var(--gold);
+            text-align: center;
+            padding: 1rem;
+            border-left: 3px solid var(--gold);
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 0 10px 10px 0;
+            margin: 1rem 0;
+        }
+
+        .story-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .story-career {
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .read-more {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 8px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .read-more:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--purple), var(--secondary));
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a2b4a, #2c1b4d);
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 3px solid var(--gold);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: #2c1b4d;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 1001;
+        }
+
+        .modal-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.1));
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .filter-form {
+                grid-template-columns: 1fr;
+            }
+
+            .stories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-hat-wizard"></i>
+                    <span>GENIE MAMA</span>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="career_roadmap.html">Roadmaps</a>
+                    <a href="#" class="active">Success Stories</a>
+                    <a href="#">Resources</a>
+                    <a href="#">About</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Find Inspiration From Your Region!</h1>
+            <p>Discover real success stories from professionals in your area. See how people from similar backgrounds achieved their dreams and get motivated for your own journey.</p>
+            
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Wishes
+            </a>
+        </div>
+    </section>
+
+    <!-- Genie Speech -->
+    <div class="container">
+        <div class="genie-speech">
+            <p class="genie-text">
+                "Ah! You seek inspiration from those who walked your path before you! Let me help you find success stories from your very own region. See how dreams became reality, right in your neighborhood!"
+            </p>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="container">
+        <div class="filter-section">
+            <h2 class="filter-title">Find Professionals From Your Area</h2>
+            <form class="filter-form" id="regionFilter">
+                <div class="form-group">
+                    <label for="profession">Profession</label>
+                    <select id="profession" class="form-control">
+                        <option value="">All Professions</option>
+                        <option value="doctor">Doctor</option>
+                        <option value="scientist">Scientist</option>
+                        <option value="engineer">Engineer</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="business">Business Professional</option>
+                        <option value="government">Government Employee</option>
+                        <option value="researcher">Researcher</option>
+                        <option value="artist">Artist</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <select id="country" class="form-control">
+                        <option value="">Select country</option>
+                        <option value="india" selected>India</option>
+                        <option value="other">Other Countries</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="state">State/Region</label>
+                    <select id="state" class="form-control">
+                        <option value="">All States</option>
+                        <option value="maharashtra">Maharashtra</option>
+                        <option value="karnataka">Karnataka</option>
+                        <option value="tamilnadu">Tamil Nadu</option>
+                        <option value="delhi">Delhi</option>
+                        <option value="up">Uttar Pradesh</option>
+                        <option value="gujarat">Gujarat</option>
+                        <option value="rajasthan">Rajasthan</option>
+                        <option value="westbengal">West Bengal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="city">City/District</label>
+                    <select id="city" class="form-control">
+                        <option value="">All Cities</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="pune">Pune</option>
+                        <option value="bangalore">Bangalore</option>
+                        <option value="chennai">Chennai</option>
+                        <option value="hyderabad">Hyderabad</option>
+                        <option value="delhincr">Delhi NCR</option>
+                        <option value="ahmedabad">Ahmedabad</option>
+                        <option value="jaipur">Jaipur</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="background">Background</label>
+                    <select id="background" class="form-control">
+                        <option value="">All Backgrounds</option>
+                        <option value="rural">Rural Background</option>
+                        <option value="urban">Urban Background</option>
+                        <option value="firstgen">First Generation Graduate</option>
+                        <option value="financial">Financial Challenges</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="education">Education Level</label>
+                    <select id="education" class="form-control">
+                        <option value="">All Education Levels</option>
+                        <option value="highschool">High School</option>
+                        <option value="graduate">Graduate</option>
+                        <option value="postgrad">Post Graduate</option>
+                        <option value="phd">PhD</option>
+                    </select>
+                </div>
+                <button type="submit" class="filter-btn">
+                    <i class="fas fa-search"></i> Find Inspiring Stories
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Featured Stories Section -->
+    <section class="featured-section">
+        <div class="container">
+            <h2 class="section-title">Inspiring Success Stories</h2>
+            <div class="stories-grid" id="storiesGrid">
+                <!-- Stories will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GENIE MAMA</h3>
+                    <p>Your magical AI career genie, helping students find their perfect career path through inspiration and guidance.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="career_roadmap.html">Career Roadmaps</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Career Resources</a></li>
+                        <li><a href="#">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Popular Professions</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Software Engineers</a></li>
+                        <li><a href="#">Doctors</a></li>
+                        <li><a href="#">Scientists</a></li>
+                        <li><a href="#">Teachers</a></li>
+                        <li><a href="#">Entrepreneurs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Genie</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> mosescharlieofficial@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> +91-6301039924</li>
+                        <li><i class="fas fa-map-marker-alt"></i> IITB Powai, Mumbai, Maharashtra</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 GENIE MAMA - AI Career Counseling System. All wishes reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Full Stories -->
+    <div class="modal" id="storyModal">
+        <div class="modal-content">
+            <div class="modal-close" id="modalClose">&times;</div>
+            <div class="modal-header">
+                <h2 id="modalTitle" style="color: var(--gold);">Full Success Story</h2>
+                <p id="modalSubtitle" style="color: #e0e0ff;">Loading story details...</p>
+            </div>
+            <div class="modal-body">
+                <div id="modalContent">
+                    <!-- Story content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Success Stories Data
+        const successStories = [
+            {
+                id: 1,
+                name: "Raj Patel",
+                initials: "RP",
+                profession: "Software Engineer",
+                specialization: "Data Science",
+                location: "Mumbai, Maharashtra",
+                city: "mumbai",
+                state: "maharashtra",
+                background: "rural",
+                education: "graduate",
+                tags: ["First Engineer", "Rural Background", "Google India"],
+                title: "From Village Fields to Tech Fields",
+                excerpt: "Raj grew up in a small village where computers were rare. He discovered coding through a free government computer center...",
+                fullStory: `Raj's journey began in a small village in Maharashtra where farming was the primary occupation. With only 2 hours of electricity daily, he would rush to the government computer center after school. Today, he leads a team at Google India and has filed multiple patents.`
+            },
+            {
+                id: 2,
+                name: "Dr. Priya Desai",
+                initials: "PD",
+                profession: "Doctor",
+                specialization: "Cardiology",
+                location: "Pune, Maharashtra",
+                city: "pune",
+                state: "maharashtra",
+                background: "financial",
+                education: "postgrad",
+                tags: ["First Doctor", "NEET Topper", "Cardiologist"],
+                title: "Small Town Girl to Leading Cardiologist",
+                excerpt: "Priya studied under streetlights when power cuts were common in her town. She created innovative study techniques...",
+                fullStory: `Priya grew up in Pune with frequent power cuts. She would study under streetlights and created a color-coded note system for medical studies. After securing AIR 47 in NEET, she joined AIIMS and now specializes in cardiology.`
+            },
+            {
+                id: 3,
+                name: "Arjun Kumar",
+                initials: "AK",
+                profession: "Business Professional",
+                specialization: "Entrepreneurship",
+                location: "Bangalore, Karnataka",
+                city: "bangalore",
+                state: "karnataka",
+                background: "firstgen",
+                education: "graduate",
+                tags: ["Social Entrepreneur", "Forbes 30 Under 30", "Education Startup"],
+                title: "From Street Vendor to Social Entrepreneur",
+                excerpt: "Arjun started selling street food at 16 to support his family. He used his earnings to learn digital marketing online...",
+                fullStory: `Arjun began his journey in Bangalore, starting with just ₹5000 capital. He learned business skills through free online courses and today runs "EduAccess," providing free education to underprivileged children.`
+            },
+            {
+                id: 4,
+                name: "Meera Sharma",
+                initials: "MS",
+                profession: "Artist",
+                specialization: "Digital Art",
+                location: "Jaipur, Rajasthan",
+                city: "jaipur",
+                state: "rajasthan",
+                background: "rural",
+                education: "highschool",
+                tags: ["Traditional Artist", "UNESCO Award", "Global Recognition"],
+                title: "Preserving Heritage Through Digital Art",
+                excerpt: "Meera learned traditional Rajasthani painting from her grandmother. She combined these ancient techniques with digital tools...",
+                fullStory: `Meera from Jaipur combines traditional Rajasthani painting with digital tools. Her work has been exhibited globally and she received the UNESCO Cultural Heritage Award for preserving cultural heritage through modern art.`
+            },
+            {
+                id: 5,
+                name: "Sanjay Kumar",
+                initials: "SK",
+                profession: "Government Employee",
+                specialization: "Civil Services",
+                location: "Delhi NCR",
+                city: "delhincr",
+                state: "delhi",
+                background: "rural",
+                education: "postgrad",
+                tags: ["IAS Officer", "UPSC Topper", "Public Service"],
+                title: "From No Electricity to Civil Services",
+                excerpt: "Sanjay studied by kerosene lamp in a village without electricity. He walked 5km daily to access a library...",
+                fullStory: `Sanjay from Delhi NCR studied by kerosene lamp and created his own study materials from newspapers. He cracked UPSC with AIR 12 and now serves as District Magistrate, transforming his community.`
+            },
+            {
+                id: 6,
+                name: "Dr. Anjali Reddy",
+                initials: "AR",
+                profession: "Scientist",
+                specialization: "Biotechnology",
+                location: "Hyderabad, Telangana",
+                city: "hyderabad",
+                state: "other",
+                background: "urban",
+                education: "phd",
+                tags: ["Biotech Researcher", "Cancer Research", "International Awards"],
+                title: "From Local College to Global Research",
+                excerpt: "Anjali started her research in a small college lab in Hyderabad. Today, she leads cancer research at an international level...",
+                fullStory: `Anjali from Hyderabad transformed a small college lab into a renowned research center. Her work in cancer research has won international awards and she mentors young scientists from across India.`
+            }
+        ];
+
+        // Function to render stories
+        function renderStories(stories) {
+            const storiesGrid = document.getElementById('storiesGrid');
+            storiesGrid.innerHTML = '';
+
+            stories.forEach(story => {
+                const storyCard = document.createElement('div');
+                storyCard.className = 'story-card';
+                storyCard.setAttribute('data-id', story.id);
+                
+                storyCard.innerHTML = `
+                    <div class="story-header">
+                        <div class="story-person">
+                            <div class="person-avatar">${story.initials}</div>
+                            <div class="person-info">
+                                <h3>${story.name}</h3>
+                                <p class="location"><i class="fas fa-map-marker-alt"></i> ${story.location}</p>
+                            </div>
+                        </div>
+                        <div class="story-tags">
+                            ${story.tags.map(tag => `<span class="story-tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="story-body">
+                        <h3 class="story-title"><i class="fas fa-star"></i> ${story.title}</h3>
+                        <div class="story-content">
+                            ${story.excerpt}
+                        </div>
+                        <div class="journey-highlights">
+                            <h4>Professional Journey:</h4>
+                            <div class="highlight-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>${story.education.charAt(0).toUpperCase() + story.education.slice(1)} in ${story.specialization}</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-briefcase"></i>
+                                <span>${story.profession}</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-home"></i>
+                                <span>${story.background.charAt(0).toUpperCase() + story.background.slice(1)} background</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-footer">
+                        <span class="story-career">${story.profession}</span>
+                        <button class="read-more" onclick="openStoryModal(${story.id})">Read Full Story</button>
+                    </div>
+                `;
+                
+                storiesGrid.appendChild(storyCard);
+            });
+        }
+
+        // Function to filter stories
+        function filterStories() {
+            const profession = document.getElementById('profession').value;
+            const state = document.getElementById('state').value;
+            const city = document.getElementById('city').value;
+            const background = document.getElementById('background').value;
+            const education = document.getElementById('education').value;
+
+            let filteredStories = successStories;
+
+            if (profession) {
+                filteredStories = filteredStories.filter(story => 
+                    story.profession.toLowerCase().includes(profession)
+                );
+            }
+
+            if (state) {
+                filteredStories = filteredStories.filter(story => 
+                    story.state === state
+                );
+            }
+
+            if (city) {
+                filteredStories = filteredStories.filter(story => 
+                    story.city === city
+                );
+            }
+
+            if (background) {
+                filteredStories = filteredStories.filter(story => 
+                    story.background === background
+                );
+            }
+
+            if (education) {
+                filteredStories = filteredStories.filter(story => 
+                    story.education === education
+                );
+            }
+
+            renderStories(filteredStories);
+            
+            // Show message if no stories found
+            if (filteredStories.length === 0) {
+                document.getElementById('storiesGrid').innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; background: rgba(255,255,255,0.1); border-radius: 20px;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: var(--gold); margin-bottom: 1rem;"></i>
+                        <h3 style="color: var(--gold);">No stories found for your filters</h3>
+                        <p style="color: #e0e0ff;">Try changing your search criteria or browse all stories by clearing the filters.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Function to open story modal
+        function openStoryModal(storyId) {
+            const story = successStories.find(s => s.id === storyId);
+            const modal = document.getElementById('storyModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalSubtitle = document.getElementById('modalSubtitle');
+            const modalContent = document.getElementById('modalContent');
+
+            modalTitle.textContent = story.title;
+            modalSubtitle.textContent = `${story.name} - ${story.profession} from ${story.location}`;
+            modalContent.innerHTML = `
+                <div style="color: #e0e0ff; line-height: 1.8;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; background: rgba(255,215,0,0.1); padding: 1rem; border-radius: 10px;">
+                        <div class="person-avatar">${story.initials}</div>
+                        <div>
+                            <h3 style="color: var(--gold); margin-bottom: 0.5rem;">${story.name}</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> ${story.location}</p>
+                            <p><i class="fas fa-briefcase"></i> ${story.profession} - ${story.specialization}</p>
+                        </div>
+                    </div>
+                    
+                    <h3 style="color: var(--gold); margin-bottom: 1rem;">The Complete Journey</h3>
+                    <p>${story.fullStory}</p>
+                    
+                    <div class="quote" style="margin: 2rem 0;">
+                        "Success isn't about where you start; it's about how many people you bring with you on the journey."
+                    </div>
+                    
+                    <h3 style="color: var(--gold); margin: 1.5rem 0 1rem;">Key Achievements</h3>
+                    <ul style="padding-left: 1.5rem;">
+                        <li>Overcame ${story.background} challenges to achieve success</li>
+                        <li>Completed ${story.education} education in ${story.specialization}</li>
+                        <li>Now serves as inspiration for students from similar backgrounds</li>
+                    </ul>
+                    
+                    <h3 style="color: var(--gold); margin: 1.5rem 0 1rem;">Advice for Students</h3>
+                    <p>"Start with what excites you. Build small projects. Don't wait for perfect conditions - create them. The internet has leveled the playing field; use it to your advantage."</p>
+                </div>
+            `;
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initial render
+            renderStories(successStories);
+
+            // Form submission
+            document.getElementById('regionFilter').addEventListener('submit', function(e) {
+                e.preventDefault();
+                filterStories();
+            });
+
+            // Real-time filtering on select change
+            document.querySelectorAll('#regionFilter select').forEach(select => {
+                select.addEventListener('change', filterStories);
+            });
+
+            // Modal close
+            document.getElementById('modalClose').addEventListener('click', function() {
+                document.getElementById('storyModal').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+
+            // Close modal when clicking outside
+            document.getElementById('storyModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            // Update city options based on state
+            document.getElementById('state').addEventListener('change', function() {
+                const state = this.value;
+                const citySelect = document.getElementById('city');
+                
+                // Reset city options
+                citySelect.innerHTML = '<option value="">All Cities</option>';
+                
+                if (state === 'maharashtra') {
+                    addOptions(citySelect, ['Mumbai', 'Pune', 'Nagpur', 'Nashik']);
+                } else if (state === 'karnataka') {
+                    addOptions(citySelect, ['Bangalore', 'Mysore', 'Hubli', 'Mangalore']);
+                } else if (state === 'tamilnadu') {
+                    addOptions(citySelect, ['Chennai', 'Coimbatore', 'Madurai', 'Tiruchirappalli']);
+                } else if (state === 'delhi') {
+                    addOptions(citySelect, ['Delhi NCR', 'New Delhi', 'Noida', 'Gurgaon']);
+                } else if (state === 'gujarat') {
+                    addOptions(citySelect, ['Ahmedabad', 'Surat', 'Vadodara', 'Rajkot']);
+                } else if (state === 'rajasthan') {
+                    addOptions(citySelect, ['Jaipur', 'Udaipur', 'Jodhpur', 'Kota']);
+                }
+            });
+
+            function addOptions(selectElement, options) {
+                options.forEach(option => {
+                    const optionElement = document.createElement('option');
+                    optionElement.value = option.toLowerCase().replace(/ /g, '');
+                    optionElement.textContent = option;
+                    selectElement.appendChild(optionElement);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
